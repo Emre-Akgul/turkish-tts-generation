@@ -124,9 +124,7 @@ def stage_target(
     )
     run_root = config.output.root / config.output.run_name
     discovered = {
-        configured.name
-        for configured in config.targets
-        if (run_root / configured.name / "manifest.jsonl").is_file()
+        configured.name for configured in config.targets if (run_root / configured.name / "manifest.jsonl").is_file()
     }
     completed = set(completed_targets or ()) | discovered | {target_name}
     if not cleanup:
