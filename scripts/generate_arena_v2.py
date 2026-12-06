@@ -8,7 +8,7 @@ Pipeline, per category (categories run in parallel):
 
 1. A generator agent (``prompts/arena_v2/generator_system.md`` + the category brief) writes rows for every
    length bucket that still has open quota.
-2. Local checks reject rows with the wrong length, unknown tags, missing readings, or duplicates; a row that
+2. Local checks reject rows with the wrong length, unknown tags, unnormalized text, or duplicates; a row that
    fits another open bucket is moved there.
 3. A reviewer agent (``prompts/arena_v2/reviewer_system.md``) returns keep / fix / reject for each row.
 4. Open quota is refilled and reviewed again, up to ``--max-rounds`` times.
@@ -189,9 +189,9 @@ def check_row(row: dict[str, Any], spec: dict[str, Any], open_quota: dict[str, i
     tags = row.get("phenomena") or []
     if not 1 <= len(tags) <= 4 or len(set(tags)) != len(tags) or set(tags) - set(spec["phenomena"]):
         return "phenomena must be 1-4 known unique tags"
+    if needs_reading(text):
+        return "text is not fully normalized (digits, symbols, abbreviations or acronyms remain)"
     readings = row.get("expected_readings")
-    if needs_reading(text) and not readings:
-        return "text needs expected_readings"
     if readings and any(any(c.isdigit() for c in reading) for reading in readings):
         return "expected_readings contain digits"
     return None
@@ -272,6 +272,7 @@ def assemble(spec: dict[str, Any], states: dict[str, CategoryState]) -> tuple[li
                     "style": row["style"],
                     "hard": bool(row["hard"]),
                     "pair_id": f"{category}-{row['pair_id']}" if row.get("pair_id") else None,
+                    "written_form": None,
                     "version": spec["version"],
                     "review_status": "llm_reviewed",
                 }

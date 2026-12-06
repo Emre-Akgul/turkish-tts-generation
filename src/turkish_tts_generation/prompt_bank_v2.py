@@ -139,12 +139,18 @@ REQUIRED_FIELDS = frozenset(
         "style",
         "hard",
         "pair_id",
+        "written_form",
         "version",
         "review_status",
     }
 )
 TURKISH_ALPHABET = set("abcçdefgğhıijklmnoöprsştuüvyz")
-NEEDS_READING = re.compile(r"[0-9%€₺$£°²³@#/&+=]|[A-ZÇĞİÖŞÜ]{2,}")
+NEEDS_READING = re.compile(
+    r"[0-9%€₺$£°²³@#/&+=×]"
+    r"|[A-ZÇĞİÖŞÜ]{2,}"
+    r"|\b[IVXLCDM]+\.(?=\s)"
+    r"|(?<!\w)(?:Dr|Prof|Doç|Av|Sn|Cad|Mah|Sok|No|Apt|Blk|vb|vs|örn|bkz|St|Mr|Mrs|sa|dk|sn|ml|mg|kg|km|cm|mm)\.?(?=[\s:,;]|$)"
+)
 SPACE_PATTERN = re.compile(r"\s+")
 MAX_SHARED_NGRAM_ROWS = 2
 NGRAM_SIZE = 6
@@ -157,7 +163,7 @@ def word_count(text: str) -> int:
 
 
 def needs_reading(text: str) -> bool:
-    """Return whether the text contains tokens that a TTS front end must normalize."""
+    """Return whether the text still contains digits, symbols, abbreviations or acronyms to normalize."""
     return bool(NEEDS_READING.search(text))
 
 
@@ -206,10 +212,12 @@ def _validate_row(row: Any, *, line_number: int) -> None:
     unknown = sorted(set(phenomena) - PHENOMENA)
     if unknown:
         raise PromptBankError(f"{where}: unknown phenomena: {', '.join(unknown)}")
+    if needs_reading(text):
+        found = NEEDS_READING.findall(text)
+        raise PromptBankError(f"{where}: text must be fully normalized, found {found}")
     readings = row["expected_readings"]
     if readings is None:
-        if needs_reading(text):
-            raise PromptBankError(f"{where}: text needs normalization but expected_readings is null")
+        pass
     elif (
         not isinstance(readings, list)
         or not readings
@@ -218,6 +226,9 @@ def _validate_row(row: Any, *, line_number: int) -> None:
         raise PromptBankError(f"{where}: expected_readings must be null or a non-empty string list")
     elif any(re.search(r"[0-9]", reading) for reading in readings):
         raise PromptBankError(f"{where}: expected_readings must spell out every digit")
+    written_form = row["written_form"]
+    if written_form is not None and (not isinstance(written_form, str) or not written_form.strip()):
+        raise PromptBankError(f"{where}: written_form must be null or a non-empty string")
     if not isinstance(row["hard"], bool):
         raise PromptBankError(f"{where}: hard must be a boolean")
     if row["pair_id"] is not None and (not isinstance(row["pair_id"], str) or not row["pair_id"].strip()):

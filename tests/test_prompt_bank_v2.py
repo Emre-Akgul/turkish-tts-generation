@@ -70,7 +70,16 @@ def test_word_count_ignores_punctuation_tokens() -> None:
 
 @pytest.mark.parametrize(
     ("text", "expected"),
-    [("Saat 08.30 oldu.", True), ("TBMM'de toplandılar.", True), ("%15 indirim", True), ("Hadi canım!", False)],
+    [
+        ("Saat 08.30 oldu.", True),
+        ("TBMM'de toplandılar.", True),
+        ("%15 indirim", True),
+        ("Prof. Dr. Ayşe Kaya", True),
+        ("XIX. yüzyıl", True),
+        ("Nato'nun karargâhı", False),
+        ("Netflix'te izledim", False),
+        ("Hadi canım!", False),
+    ],
 )
 def test_needs_reading(text: str, expected: bool) -> None:
     assert needs_reading(text) is expected
@@ -84,13 +93,20 @@ def test_rejects_combining_dot(tmp_path: Path) -> None:
         load_and_validate_prompt_bank_v2(_write(tmp_path, rows))
 
 
-def test_rejects_missing_readings_for_digits(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    "written", ["Saat 08.30'da geldi.", "Dr. Ayşe geldi.", "TBMM'de toplandılar.", "III. Selim geldi."]
+)
+def test_rejects_unnormalized_text(tmp_path: Path, written: str) -> None:
     rows = _rows()
-    row = next(row for row in rows if row["expected_readings"] and any(c.isdigit() for c in row["text"]))
-    row["expected_readings"] = None
+    row = next(row for row in rows if row["length_bucket"] == "xlong" and word_count(row["text"]) < 140)
+    row["text"] = written + " " + row["text"]
 
-    with pytest.raises(PromptBankError, match="expected_readings is null"):
+    with pytest.raises(PromptBankError, match="fully normalized"):
         load_and_validate_prompt_bank_v2(_write(tmp_path, rows))
+
+
+def test_every_text_is_normalized() -> None:
+    assert not [row["id"] for row in _rows() if needs_reading(row["text"])]
 
 
 def test_rejects_reused_filler_clause(tmp_path: Path) -> None:
