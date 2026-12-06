@@ -158,7 +158,9 @@ def main(args: list[str] | None = None) -> int:
         dataset.push_to_hub(
             repo_id,
             config_name=target_name,
-            set_default=index == 0,
+            # Only a full publish picks the default subset; adding or refreshing
+            # selected subsets must not move it to whichever one came first.
+            set_default=index == 0 and not selected,
             split="train",
             token=token,
             private=not options.public,
