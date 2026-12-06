@@ -142,13 +142,27 @@ def load_and_validate_prompt_bank(path: Path) -> PromptBankSummary:
     )
 
 
+def _validate_any_version(path: Path) -> PromptBankSummary:
+    """Dispatch to the validator matching the bank's first-row version."""
+    first_line = next((line for line in path.read_text(encoding="utf-8").splitlines() if line.strip()), "")
+    try:
+        version = json.loads(first_line).get("version") if first_line else None
+    except (json.JSONDecodeError, AttributeError):
+        version = None
+    if version == "v2":
+        from turkish_tts_generation.prompt_bank_v2 import load_and_validate_prompt_bank_v2
+
+        return load_and_validate_prompt_bank_v2(path)
+    return load_and_validate_prompt_bank(path)
+
+
 def main(args: list[str] | None = None) -> int:
     """Validate a prompt bank from the command line."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("path", type=Path)
     options = parser.parse_args(args)
     try:
-        summary = load_and_validate_prompt_bank(options.path)
+        summary = _validate_any_version(options.path)
     except (OSError, UnicodeError, PromptBankError) as error:
         print(f"error: {error}")
         return 2
