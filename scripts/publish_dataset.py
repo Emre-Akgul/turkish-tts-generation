@@ -8,6 +8,7 @@ explaining why. Safe to re-run at any point during or after a generation run.
 import argparse
 import hashlib
 import json
+import wave
 from pathlib import Path
 
 from datasets import Audio, Dataset
@@ -67,6 +68,14 @@ def _ready_targets(config, expected_count: int, selected: set[str]) -> list[str]
     return ready
 
 
+def _wav_header(path: Path) -> tuple[int | None, float | None]:
+    try:
+        with wave.open(str(path), "rb") as file:
+            return file.getframerate(), file.getnframes() / file.getframerate()
+    except (wave.Error, EOFError, OSError):  # e.g. float WAVs, which the stdlib reader rejects
+        return None, None
+
+
 def build_rows(config, prompts: dict[str, dict], target_names: list[str]) -> list[dict]:
     run_root = (config.output.root / config.output.run_name).resolve()
     rows: list[dict] = []
@@ -77,6 +86,12 @@ def build_rows(config, prompts: dict[str, dict], target_names: list[str]) -> lis
                 continue
             record = json.loads(line)
             prompt = prompts.get(record["sample_id"], {})
+            sample_rate, duration = record["sample_rate"], record["duration_seconds"]
+            if sample_rate is None or duration is None:
+                # Samples a resumed run skipped carry no engine result in the manifest.
+                header_rate, header_duration = _wav_header(Path(record["output_path"]))
+                sample_rate = sample_rate if sample_rate is not None else header_rate
+                duration = duration if duration is not None else header_duration
             rows.append(
                 {
                     "sample_id": record["sample_id"],
@@ -87,8 +102,8 @@ def build_rows(config, prompts: dict[str, dict], target_names: list[str]) -> lis
                     "target_name": target_name,
                     "model_id": record["model_id"],
                     "audio": str(Path(record["output_path"]).resolve()),
-                    "sample_rate": record["sample_rate"],
-                    "duration_seconds": record["duration_seconds"],
+                    "sample_rate": sample_rate,
+                    "duration_seconds": duration,
                     "checkpoint_revision": record.get("checkpoint_revision"),
                     "runtime_lock_sha256": record.get("runtime_lock_sha256"),
                     "seed": record.get("seed"),
