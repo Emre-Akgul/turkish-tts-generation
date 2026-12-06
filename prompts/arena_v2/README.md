@@ -4,7 +4,7 @@ This directory holds everything used to generate `data/turkish_arena_v2.jsonl` w
 
 | File | Role |
 | --- | --- |
-| `spec.yaml` | Single source of truth: the 200-row quota per category and length bucket, the length ranges, styles, and the closed phenomenon vocabulary. |
+| `spec.yaml` | Single source of truth: the 156-row quota per category and length bucket, the length ranges, styles, and the closed phenomenon vocabulary. |
 | `generator_system.md` | System prompt for generator agents: what a good row is, the hard rules (no padding, no meta-text, measured length, TDK spelling, no real personal data), and the row fields. |
 | `reviewer_system.md` | System prompt for reviewer agents: 8 checks and keep / fix / reject verdicts. |
 | `categories/*.md` | One brief per category: its goal, the minimum coverage each phenomenon must get, tags, seed examples (tone only) and things to avoid. |
@@ -13,7 +13,7 @@ This directory holds everything used to generate `data/turkish_arena_v2.jsonl` w
 ## Pipeline
 
 1. **Generate.** For each category, one generator agent gets `generator_system.md`, the category brief, the open quota and the vocabulary, and returns rows as structured JSON.
-2. **Check locally.** Rows are rejected for wrong length, unknown tags, digits or symbols without `expected_readings`, combining marks, or duplicates. A row whose length fits another open bucket is moved there.
+2. **Check locally.** Rows are rejected for wrong length, unknown tags, unnormalized text (digits, symbols, abbreviations or acronyms), combining marks, or duplicates. A row whose length fits another open bucket is moved there.
 3. **Review.** A reviewer agent judges each row and returns keep, fix (with the corrected row) or reject (with a reason). Fixes go through the local checks again. Rejection reasons are fed back to the generator.
 4. **Refill.** Open quota is regenerated and reviewed again, up to `--max-rounds` times.
 5. **Assemble and validate.** Rows are ordered by spec category, then by bucket. IDs are assigned and the bank is validated by `turkish_tts_generation.prompt_bank_v2`. The validator checks schema, exact quotas, pairs, NFC/combining marks, near-duplicates, clauses reused in 3 or more rows (the v1 filler problem), and that all Turkish letters appear.
@@ -23,7 +23,7 @@ This directory holds everything used to generate `data/turkish_arena_v2.jsonl` w
 ```bash
 ant auth login   # or set ANTHROPIC_API_KEY
 make generate-prompts-v2                                   # all categories
-uv run scripts/generate_arena_v2.py --categories numbers --resume   # redo one category
+uv run scripts/generate_arena_v2.py --categories news --resume   # redo one category
 make validate-prompts-v2
 ```
 

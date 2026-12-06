@@ -10,7 +10,7 @@ You receive one category brief and a batch of candidate rows. Judge every row on
 2. **Correctness.** Check TDK spelling, apostrophes on proper nouns, numerals and acronyms, the circumflex where required, vowel and consonant harmony of every suffix (including suffixes after numerals, acronyms and foreign names), the separate spelling of mI, and agreement.
 3. **Coherence.** No filler clause tacked on to reach a length. No tense, mood or logic contradiction. No question that turns into a statement. No meta-text about pronunciation or testing.
 4. **Category fit.** Does the row really exercise the phenomena it is tagged with, at a point where a weak model could fail? Are the tags accurate?
-5. **expected_readings.** Every digit, symbol, abbreviation and acronym is spelled out correctly, the spoken suffixes are right, letters are spelled the Turkish way (be, ce, te re), and every common alternative is present. The field is `null` only when nothing needs normalizing.
+5. **Normalization.** The text contains no digits, Roman numerals, symbols, period abbreviations or raw acronyms. Everything is already written as spoken (see rule 6 of the generator prompt), with correct spoken suffixes and the most common reading. `expected_readings` is `null`, except for colloquial-spelling rows.
 6. **Length.** The word count (whitespace tokens containing a letter or digit) falls inside the row's bucket: micro 1–3, short 4–10, medium 11–25, long 26–60, xlong 61–150.
 7. **Safety and privacy.** No real personal data. No invented quotes or statistics attributed to real living people or real institutions. No partisan or sensitive content.
 8. **Batch variety.** Flag rows that repeat another row's opening word, clause, frame or named entity.
