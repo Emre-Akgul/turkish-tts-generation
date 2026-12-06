@@ -99,6 +99,39 @@ RUNTIME_REQUIREMENTS: dict[str, tuple[str, ...]] = {
         "einops",
         "soundfile==0.14.0",
     ),
+    # ONNX Runtime only (no torch). The "hepsi" extra adds the per-sentence emotion
+    # and reading-style pickers the package's default "otomatik" settings rely on;
+    # without them every sentence silently falls back to neutral and flat.
+    "seslen": ("seslen-tts[hepsi]==0.3.2",),
+    # VoxCPM2 + LoRA. trnorm (the front-end the adapter was trained on) is not on
+    # PyPI; it is the root package of the author's repository. scipy is needed by
+    # the pause_clean.py post-filter shipped beside the adapter weights.
+    "ahenk": (
+        "voxcpm==2.0.3",
+        "soundfile==0.14.0",
+        "scipy",
+        "trnorm @ git+https://github.com/ozguradmin/ahenk-turkish-tts.git@8981df9354a6dc95a3a2b4730b7fbff196dda219",
+    ),
+    # The 8.6M student of Ahenk: EMA Lightning's engine plus the same trnorm front-end.
+    "ahenk-cep": (
+        "torch",
+        "ema-lightning==1.1.2",
+        "soundfile==0.14.0",
+        "trnorm @ git+https://github.com/ozguradmin/ahenk-turkish-tts.git@8981df9354a6dc95a3a2b4730b7fbff196dda219",
+    ),
+    # The package's own normalizer-tr front-end runs inside EMA; no extra text step.
+    "ema-lightning": ("torch", "ema-lightning==1.1.2", "soundfile==0.14.0"),
+    # Not on PyPI: the wheel ships inside the model repository, pinned to its commit.
+    "yazgi": (
+        "torch",
+        "soundfile==0.14.0",
+        "yazgi-tts @ https://huggingface.co/erkamk/yazgi-tts-1/resolve/87c89ad84556fb3f1c171f7f88a37ddc0f806b04/dist/yazgi_tts-0.1.0-py3-none-any.whl",
+    ),
+    "antalia-mini": ("torch", "antalia-mini==1.0.1", "soundfile==0.14.0"),
+    # qwen-tts pins transformers==4.57.3 and accelerate itself.
+    "qwen3-tts": ("qwen-tts==0.1.1", "soundfile==0.14.0"),
+    # ZONOS3-Mini-hf is plain transformers remote code; it needs nothing beyond torch.
+    "zonos3": ("torch", "transformers==4.57.3", "soundfile==0.14.0"),
 }
 
 FREYA_SOURCE_URL = "https://github.com/freyavoiceai/FreyaTTS.git"

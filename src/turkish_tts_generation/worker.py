@@ -70,6 +70,12 @@ class VoxCPMBackend(Backend):
         )
         self.sample_rate = int(self.model.tts_model.sample_rate)
 
+    def _model_text(self, text: str) -> str:
+        return text
+
+    def _finish(self, audio: Any) -> Any:
+        return audio
+
     def generate(self, item: dict[str, Any]) -> tuple[int, float]:
         import numpy as np
 
@@ -82,7 +88,7 @@ class VoxCPMBackend(Backend):
         for attempt in range(attempts):
             _seed_everything(base_seed + attempt)
             candidate = self.model.generate(
-                text=item["text"],
+                text=self._model_text(item["text"]),
                 prompt_wav_path=reference if reference_text else None,
                 prompt_text=reference_text,
                 reference_wav_path=reference if not reference_text else None,
@@ -106,6 +112,7 @@ class VoxCPMBackend(Backend):
             )
         if audio is None:
             raise RuntimeError(f"VoxCPM remained saturated after {attempts} deterministic attempts")
+        audio = self._finish(audio)
         self.sf.write(item["output_path"], audio, self.sample_rate)
         return self.sample_rate, len(audio) / self.sample_rate
 
@@ -711,6 +718,276 @@ class MossV15Backend(Backend):
         return sample_rate, float(audio.shape[-1]) / sample_rate
 
 
+class AhenkBackend(VoxCPMBackend):
+    """Ahenk is a Turkish LoRA adapter for VoxCPM2, not a standalone checkpoint:
+    model_path holds the adapter, the companion is the VoxCPM2 base. The voice
+    lives in the adapter, so no reference clip is used. Following its model card,
+    text goes through trnorm (the spoken form the adapter was trained on) and the
+    output through the pause_clean.py breath filter shipped beside the weights.
+    """
+
+    def __init__(self, model_path: Path, device: str, options: dict[str, Any], companion: Path | None) -> None:
+        if companion is None:
+            raise ValueError("ahenk requires the VoxCPM2 base checkpoint as its companion")
+        import soundfile as sf
+        from voxcpm.core import VoxCPM
+        from voxcpm.model.voxcpm import LoRAConfig
+
+        self.sf = sf
+        self.options = options
+        self.normalize_text = None
+        if str(options.get("text_normalizer", "trnorm")) == "trnorm":
+            from trnorm import normalize
+
+            self.normalize_text = normalize
+        self.clean = None
+        if bool(options.get("pause_clean", True)):
+            sys.path.insert(0, str(model_path))
+            from pause_clean import clean
+
+            self.clean = clean
+        lora = json.loads((model_path / "lora_config.json").read_text(encoding="utf-8"))["lora_config"]
+        self.model = VoxCPM.from_pretrained(
+            hf_model_id=str(companion),
+            load_denoiser=False,
+            optimize=bool(options.get("optimize", False)),
+            device=device,
+            lora_config=LoRAConfig(**lora),
+            lora_weights_path=str(model_path),
+        )
+        self.sample_rate = int(self.model.tts_model.sample_rate)
+
+    def _model_text(self, text: str) -> str:
+        return self.normalize_text(text) if self.normalize_text else text
+
+    def _finish(self, audio: Any) -> Any:
+        return self.clean(audio, self.sample_rate)[0] if self.clean else audio
+
+    def generate(self, item: dict[str, Any]) -> tuple[int, float]:
+        # A stray reference would switch VoxCPM2 into cloning and override the
+        # adapter's own voice.
+        return super().generate({**item, "reference_audio": None, "reference_text": None})
+
+
+class AhenkCepBackend(Backend):
+    """The inference class ships beside the weights as ahenk_cep.py; it applies
+    trnorm itself, so text is passed through verbatim."""
+
+    def __init__(self, model_path: Path, device: str, options: dict[str, Any], _companion: Path | None) -> None:
+        import soundfile as sf
+
+        sys.path.insert(0, str(model_path))
+        from ahenk_cep import AhenkCep
+
+        self.sf = sf
+        self.options = options
+        self.model = AhenkCep(str(model_path / "student.pt"), str(model_path / "decoder.pt"), device=device)
+
+    def generate(self, item: dict[str, Any]) -> tuple[int, float]:
+        audio, sample_rate = self.model.say(
+            item["text"],
+            style=str(self.options.get("style", "neutral")),
+            steps=int(self.options.get("steps", 16)),
+            cfg=float(self.options.get("cfg", 2.0)),
+            speed=float(self.options.get("speed", 1.0)),
+            seed=int(self.options.get("seed", 42)),
+        )
+        if len(audio) == 0:
+            raise RuntimeError("ahenk-cep produced no audio")
+        self.sf.write(item["output_path"], audio, int(sample_rate))
+        return int(sample_rate), len(audio) / int(sample_rate)
+
+
+class EMALightningBackend(Backend):
+    """EMA() itself always fetches the latest weights from the Hub, so the model is
+    assembled from the pinned local ema.pt/decoder.pt the same way EMA does it.
+    Its Frontend applies normalizer-tr, so text is passed through verbatim."""
+
+    def __init__(self, model_path: Path, device: str, options: dict[str, Any], _companion: Path | None) -> None:
+        import soundfile as sf
+        import torch
+        from ema_lightning import EMA
+        from ema_lightning.decoder import load_decoder
+        from ema_lightning.frontend import Frontend
+        from ema_lightning.model import load_acoustic
+
+        self.sf = sf
+        self.options = options
+        torch_device = torch.device(device)
+        acoustic = load_acoustic(str(model_path / "ema.pt"), torch_device)
+        decoder = load_decoder(str(model_path / "decoder.pt"), torch_device)
+        self.model = EMA._from_parts(acoustic, decoder, Frontend(acoustic.vocab), torch_device)
+        # Pin the scheduler batch instead of letting EMA benchmark the machine
+        # (and cache the result under ~/.cache) on first use.
+        self.model._batch_size = int(options.get("scheduler_batch_size", 1))
+
+    def generate(self, item: dict[str, Any]) -> tuple[int, float]:
+        speech = self.model.say(
+            item["text"],
+            speed=float(self.options.get("speed", 1.0)),
+            seed=int(self.options.get("seed", 42)),
+            sample_rate=int(self.options.get("sample_rate", 48000)),
+        )
+        if len(speech.audio) == 0:
+            raise RuntimeError("ema-lightning produced no audio")
+        self.sf.write(item["output_path"], speech.audio, speech.sample_rate)
+        return speech.sample_rate, speech.duration
+
+
+class YazgiBackend(Backend):
+    """Eight built-in voices; the package's own front end reads numbers, dates and codes."""
+
+    def __init__(self, model_path: Path, device: str, options: dict[str, Any], _companion: Path | None) -> None:
+        import soundfile as sf
+        from yazgi_tts import RATE, YazgiTTS
+
+        self.sf = sf
+        self.options = options
+        self.sample_rate = int(RATE)
+        self.model = YazgiTTS(str(model_path), device=device)
+
+    def generate(self, item: dict[str, Any]) -> tuple[int, float]:
+        audio = self.model.say(
+            item["text"],
+            voice=str(self.options.get("voice", "male-01")),
+            seed=int(self.options.get("seed", 42)),
+        )
+        audio = audio.detach().float().cpu().numpy() if hasattr(audio, "detach") else audio
+        if len(audio) == 0:
+            raise RuntimeError("yazgi produced no audio")
+        self.sf.write(item["output_path"], audio, self.sample_rate)
+        return self.sample_rate, len(audio) / self.sample_rate
+
+
+class AntaliaMiniBackend(Backend):
+    """Single built-in voice; the package normalises raw text and applies its default output EQ."""
+
+    def __init__(self, model_path: Path, device: str, options: dict[str, Any], _companion: Path | None) -> None:
+        import soundfile as sf
+        from antalia_mini import Antalia
+
+        self.sf = sf
+        self.options = options
+        self.model = Antalia(str(model_path), device=device, sample_rate=int(options.get("sample_rate", 48000)))
+
+    def generate(self, item: dict[str, Any]) -> tuple[int, float]:
+        speech = self.model.say(item["text"], seed=int(self.options.get("seed", 42)))
+        if len(speech.audio) == 0:
+            raise RuntimeError("antalia-mini produced no audio")
+        self.sf.write(item["output_path"], speech.audio, speech.sample_rate)
+        return speech.sample_rate, len(speech.audio) / speech.sample_rate
+
+
+class Qwen3TTSBackend(Backend):
+    """Qwen3 TTS Tiny Turkish: the voice comes only from a reference clip (x-vector).
+    Text handling and sampling follow the model card's recommended settings."""
+
+    def __init__(self, model_path: Path, device: str, options: dict[str, Any], _companion: Path | None) -> None:
+        import soundfile as sf
+        import torch
+        from qwen_tts import Qwen3TTSModel
+
+        self.sf = sf
+        self.torch = torch
+        self.options = options
+        self.model = Qwen3TTSModel.from_pretrained(str(model_path), device_map=device, dtype=torch.float32)
+        self._prompts: dict[str, Any] = {}
+
+    def generate(self, item: dict[str, Any]) -> tuple[int, float]:
+        reference = _reference(item, self.options)
+        if reference is None:
+            raise ValueError("qwen3-tts needs a reference clip")
+        if reference not in self._prompts:
+            self._prompts[reference] = self.model.create_voice_clone_prompt(
+                ref_audio=reference, x_vector_only_mode=True
+            )
+        # The training text had no capital İ or I.
+        text = item["text"].replace("İ", "i").replace("I", "ı")
+        self.torch.manual_seed(int(self.options.get("seed", 42)))
+        wavs, rate = self.model.generate_voice_clone(
+            text=text,
+            language="Auto",
+            voice_clone_prompt=self._prompts[reference],
+            non_streaming_mode=True,
+            max_new_tokens=25 + 2 * len(text),
+            temperature=float(self.options.get("temperature", 0.7)),
+            subtalker_temperature=float(self.options.get("subtalker_temperature", 0.6)),
+            repetition_penalty=float(self.options.get("repetition_penalty", 1.0)),
+        )
+        audio = wavs[0]
+        if len(audio) == 0:
+            raise RuntimeError("qwen3-tts produced no audio")
+        self.sf.write(item["output_path"], audio, int(rate))
+        return int(rate), len(audio) / int(rate)
+
+
+class Zonos3Backend(Backend):
+    """ZONOS3-Mini through Zyphra's transformers packaging. It has no Turkish release
+    voice, so the reference clip is cloned through its speaker encoder (embedding mode).
+    Its text normaliser does not cover Turkish, which passes through as written."""
+
+    def __init__(self, model_path: Path, device: str, options: dict[str, Any], _companion: Path | None) -> None:
+        import soundfile as sf
+        import torch
+        from transformers import AutoModel
+
+        self.sf = sf
+        self.options = options
+        # bfloat16 is the release dtype of the LM; the codec and speaker encoder stay float32.
+        dtype = torch.bfloat16 if device.startswith("cuda") else torch.float32
+        self.model = AutoModel.from_pretrained(str(model_path), trust_remote_code=True, dtype=dtype).to(device).eval()
+        self._embeddings: dict[str, Any] = {}
+
+    def generate(self, item: dict[str, Any]) -> tuple[int, float]:
+        reference = _reference(item, self.options)
+        if reference is None:
+            raise ValueError("zonos3 needs a reference clip (it has no Turkish release voice)")
+        if reference not in self._embeddings:
+            wav, sample_rate = self.sf.read(reference, dtype="float32", always_2d=True)
+            self._embeddings[reference] = self.model.embed_speaker(wav.T, sample_rate)
+        out = self.model.generate(
+            item["text"],
+            language=str(self.options.get("language", "tr")),
+            speaker_embedding=self._embeddings[reference],
+            seed=int(self.options.get("seed", 42)),
+        )
+        audio = out.waveform.float().cpu().numpy() if hasattr(out.waveform, "cpu") else out.waveform
+        if len(audio) == 0:
+            raise RuntimeError("zonos3 produced no audio")
+        rate = int(out.sampling_rate)
+        self.sf.write(item["output_path"], audio, rate)
+        return rate, len(audio) / rate
+
+
+class SeslenBackend(Backend):
+    def __init__(self, model_path: Path, _device: str, options: dict[str, Any], _companion: Path | None) -> None:
+        from seslen_tts import ORAN, Seslen, wav_yaz
+
+        self.options = options
+        self.write_wav = wav_yaz
+        self.sample_rate = int(ORAN)
+        self.model = Seslen(
+            klasor=str(model_path),
+            is_parcacigi=int(options.get("threads", 0)),
+            denetim=bool(options.get("self_check", False)),
+        )
+
+    def generate(self, item: dict[str, Any]) -> tuple[int, float]:
+        kwargs: dict[str, Any] = {
+            "ses": str(self.options.get("voice", "zeynep")),
+            "ton": str(self.options.get("tone", "otomatik")),
+            "uslup": str(self.options.get("style", "otomatik")),
+        }
+        if self.options.get("speed") is not None:
+            kwargs["hiz"] = float(self.options["speed"])
+        audio = self.model.tum(item["text"], **kwargs)
+        if len(audio) == 0:
+            raise RuntimeError("seslen produced no audio")
+        # The package's own writer: 16-bit mono, peak-scaled to 0.9.
+        self.write_wav(item["output_path"], audio)
+        return self.sample_rate, len(audio) / self.sample_rate
+
+
 BACKENDS = {
     "voxcpm": VoxCPMBackend,
     "chatterbox": ChatterboxBackend,
@@ -729,6 +1006,14 @@ BACKENDS = {
     "higgs": HiggsBackend,
     "firered": FireRedBackend,
     "moss-tts-v1.5": MossV15Backend,
+    "seslen": SeslenBackend,
+    "ahenk": AhenkBackend,
+    "ahenk-cep": AhenkCepBackend,
+    "ema-lightning": EMALightningBackend,
+    "yazgi": YazgiBackend,
+    "antalia-mini": AntaliaMiniBackend,
+    "qwen3-tts": Qwen3TTSBackend,
+    "zonos3": Zonos3Backend,
 }
 
 

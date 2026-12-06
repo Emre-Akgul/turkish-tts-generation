@@ -153,6 +153,70 @@ SUPPORTED_MODELS = (
         companion_revision="f6e20e543b33d2c252a7ef71bdf8aa71e5ff9169",
         default_reference_audio="xtts-v2/samples/tr_sample.wav",
     ),
+    ModelDefinition(
+        "seslen-tts",
+        "seslen-tr/seslen-tts",
+        "seslen",
+        "seslen-tts",
+        "fc4627a40f14ce515b0a812f8572da85fdee8d83",
+    ),
+    # A LoRA adapter: the adapter directory is the model, the VoxCPM2 base its companion.
+    ModelDefinition(
+        "ahenk-tts-tr",
+        "ozgurguler/ahenk-tts-tr",
+        "ahenk",
+        "ahenk-tts-tr",
+        "6bcef95c9e8401058253518d08028369958522cc",
+        companion_directory="voxcpm2",
+        companion_revision="32279effe8c19989596f05d353d1447f51d9e915",
+    ),
+    ModelDefinition(
+        "ahenk-cep-tr",
+        "ozgurguler/ahenk-cep-tr",
+        "ahenk-cep",
+        "ahenk-cep-tr",
+        "345c4cbb934815fa96ffd0d5061fd913237544bc",
+    ),
+    ModelDefinition(
+        "ema-lightning",
+        "canberkkkkkk/ema-lightning",
+        "ema-lightning",
+        "ema-lightning",
+        "e7c96f2fc0ba843cd0f86e02786655bb56f50df8",
+    ),
+    ModelDefinition(
+        "yazgi-tts-1",
+        "erkamk/yazgi-tts-1",
+        "yazgi",
+        "yazgi-tts-1",
+        "87c89ad84556fb3f1c171f7f88a37ddc0f806b04",
+    ),
+    ModelDefinition(
+        "antalia-mini",
+        "cloud0day3/antalia-mini",
+        "antalia-mini",
+        "antalia-mini",
+        "0965f4a5fb578763be8ca2a2bb39421378471cd1",
+    ),
+    # Voice comes only from a reference clip (x-vector), so it uses the shared Turkish sample.
+    ModelDefinition(
+        "qwen3-tts-tiny-tr",
+        "erkamk/qwen3-tts-tiny-tr",
+        "qwen3-tts",
+        "qwen3-tts-tiny-tr",
+        "8e2fd4875127ce8553709463776fc29a208a22c7",
+        default_reference_audio="xtts-v2/samples/tr_sample.wav",
+    ),
+    # Zyphra's own transformers packaging of ZONOS3-Mini. No Turkish release voice, so it
+    # clones the shared Turkish sample through its speaker encoder.
+    ModelDefinition(
+        "zonos3-mini",
+        "Zyphra/ZONOS3-Mini-hf",
+        "zonos3",
+        "zonos3-mini-hf",
+        "e39d30df560125d9c434acd5cb0e83e4c2d64e0d",
+        default_reference_audio="xtts-v2/samples/tr_sample.wav",
+    ),
 )
 
 

@@ -272,6 +272,72 @@ DOWNLOADS = (
         ("model-00001-of-00003.safetensors", "modeling_moss_audio_tokenizer.py"),
         allow=("*.py", "*.json", "model-*.safetensors"),
     ),
+    Download(
+        "seslen-tts",
+        "seslen-tr/seslen-tts",
+        "seslen-tts",
+        "fc4627a40f14ce515b0a812f8572da85fdee8d83",
+        ("metin.onnx", "ses.onnx", "stiller.npz", "sesler.json", "semboller.json"),
+        # denetim.onnx (the optional 356 MB self-check recognizer) is left out on
+        # purpose: the package enables self-check whenever that file is present.
+        allow=("metin.onnx", "ses.onnx", "stiller.npz", "sesler.json", "semboller.json"),
+    ),
+    Download(
+        "ahenk-tts-tr",
+        "ozgurguler/ahenk-tts-tr",
+        "ahenk-tts-tr",
+        "6bcef95c9e8401058253518d08028369958522cc",
+        ("lora_weights.safetensors", "lora_config.json", "pause_clean.py", "onset.py"),
+        allow=("lora_weights.safetensors", "lora_config.json", "*.py", "instructions_tr.json"),
+    ),
+    Download(
+        "ahenk-cep-tr",
+        "ozgurguler/ahenk-cep-tr",
+        "ahenk-cep-tr",
+        "345c4cbb934815fa96ffd0d5061fd913237544bc",
+        ("student.pt", "decoder.pt", "ahenk_cep.py"),
+        allow=("student.pt", "decoder.pt", "ahenk_cep.py"),
+    ),
+    Download(
+        "ema-lightning",
+        "canberkkkkkk/ema-lightning",
+        "ema-lightning",
+        "e7c96f2fc0ba843cd0f86e02786655bb56f50df8",
+        ("ema.pt", "decoder.pt"),
+        allow=("ema.pt", "decoder.pt", "config.json"),
+    ),
+    Download(
+        "yazgi-tts-1",
+        "erkamk/yazgi-tts-1",
+        "yazgi-tts-1",
+        "87c89ad84556fb3f1c171f7f88a37ddc0f806b04",
+        ("model.pt", "codec.pt", "voices/male-01.npz"),
+        allow=("config.json", "model.pt", "codec.pt", "voices/*"),
+    ),
+    Download(
+        "antalia-mini",
+        "cloud0day3/antalia-mini",
+        "antalia-mini",
+        "0965f4a5fb578763be8ca2a2bb39421378471cd1",
+        ("acoustic.safetensors", "vocoder.safetensors", "config.json"),
+        allow=("acoustic.safetensors", "vocoder.safetensors", "config.json"),
+    ),
+    Download(
+        "qwen3-tts-tiny-tr",
+        "erkamk/qwen3-tts-tiny-tr",
+        "qwen3-tts-tiny-tr",
+        "8e2fd4875127ce8553709463776fc29a208a22c7",
+        ("config.json", "model.safetensors", "speech_tokenizer/model.safetensors"),
+        allow=("*.json", "*.txt", "model.safetensors", "speech_tokenizer/*"),
+    ),
+    Download(
+        "zonos3-mini",
+        "Zyphra/ZONOS3-Mini-hf",
+        "zonos3-mini-hf",
+        "e39d30df560125d9c434acd5cb0e83e4c2d64e0d",
+        ("model.safetensors", "modeling_zonos3.py", "configuration_zonos3.py", "voices.safetensors"),
+        allow=("*.json", "*.py", "model.safetensors", "voices.safetensors"),
+    ),
 )
 
 PRIMARY_KEYS = {
@@ -294,16 +360,27 @@ PRIMARY_KEYS = {
     "higgs-tts-3-4b",
     "firered-tts3",
     "moss-tts-local-v1.5",
+    "seslen-tts",
+    "ahenk-tts-tr",
+    "ahenk-cep-tr",
+    "ema-lightning",
+    "yazgi-tts-1",
+    "antalia-mini",
+    "qwen3-tts-tiny-tr",
+    "zonos3-mini",
 }
 DEPENDENCIES = {
     "orkhon-tts": ("vocos-mel-24khz", "xtts-reference"),
     "moss-tts-nano-100m": ("moss-audio-tokenizer-nano", "xtts-reference"),
     "freya-tts": ("voxcpm2-audiovae",),
     "pocket-tts-tr": ("xtts-reference",),
+    "qwen3-tts-tiny-tr": ("xtts-reference",),
+    "zonos3-mini": ("xtts-reference",),
     "s2-pro": ("xtts-reference",),
     "higgs-tts-3-4b": ("xtts-reference",),
     "firered-tts3": ("xtts-reference",),
     "moss-tts-local-v1.5": ("moss-audio-tokenizer-v2", "xtts-reference"),
+    "ahenk-tts-tr": ("voxcpm2",),
 }
 
 

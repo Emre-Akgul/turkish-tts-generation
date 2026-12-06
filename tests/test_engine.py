@@ -47,6 +47,14 @@ def test_default_registry_has_every_architecture() -> None:
         "higgs",
         "firered",
         "moss-tts-v1.5",
+        "seslen",
+        "ahenk",
+        "ahenk-cep",
+        "ema-lightning",
+        "yazgi",
+        "antalia-mini",
+        "qwen3-tts",
+        "zonos3",
     }
     assert isinstance(registry.create("voxcpm"), SubprocessEngine)
 

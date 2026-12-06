@@ -20,6 +20,8 @@ from turkish_tts_generation.runtime_lock import (
 POST_INSTALL_OVERRIDES = {
     "kani-tts": {"transformers", "nvidia-cudnn-cu13"},
     "pocket-tts": {"nvidia-cudnn-cu13"},
+    "qwen3-tts": {"nvidia-cudnn-cu13"},
+    "zonos3": {"nvidia-cudnn-cu13"},
     "firered": {"flash-attn", "ninja"},
 }
 
@@ -27,6 +29,9 @@ POST_INSTALL_OVERRIDES = {
 # by default). sglang==0.5.19, required by sglang-omni, depends on the pre-release
 # cuda-tile==1.6.0rc5.
 PRERELEASE_ENGINES = {"higgs"}
+
+# CPU-only engines: fetch the ~200 MB CPU torch build instead of the multi-GB CUDA one.
+CPU_TORCH_ENGINES = {"ema-lightning", "yazgi", "antalia-mini"}
 
 
 def main() -> None:
@@ -56,8 +61,10 @@ def main() -> None:
         lock_file = lock_root / f"{engine}.txt"
         requirements = ("-r", str(lock_file)) if lock_file.is_file() else RUNTIME_REQUIREMENTS[engine]
         prerelease_flag = ("--prerelease=allow",) if engine in PRERELEASE_ENGINES else ()
+        torch_flag = ("--torch-backend=cpu",) if engine in CPU_TORCH_ENGINES else ()
         subprocess.run(
-            ("uv", "pip", "install", "--python", str(python), *prerelease_flag, *requirements), check=True
+            ("uv", "pip", "install", "--python", str(python), *prerelease_flag, *torch_flag, *requirements),
+            check=True,
         )
         if engine == "freya":
             _install_source(root, python, FREYA_SOURCE_URL, FREYA_SOURCE_REVISION, "FreyaTTS", "freya_tts_source.pth")
@@ -68,7 +75,7 @@ def main() -> None:
             _install_flash_attn(python)
         if engine == "kani-tts":
             _fix_kani_tts_transformers(python)
-        if engine in ("kani-tts", "pocket-tts"):
+        if engine in ("kani-tts", "pocket-tts", "qwen3-tts", "zonos3"):
             _fix_broken_cudnn(python)
         if not lock_file.is_file():
             frozen = subprocess.run(

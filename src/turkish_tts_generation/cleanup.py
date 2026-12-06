@@ -22,10 +22,14 @@ def sha256_file(path: Path) -> str:
             digest.update(chunk)
     return digest.hexdigest()
 
+
 RETAINED_DEPENDENCY_FILES = {
     "voxcpm2": {"audiovae.pth"},
     "xtts-v2": {"samples/tr_sample.wav"},
 }
+# Engines that load their companion checkpoint whole (a LoRA adapter on its base),
+# unlike the ones above that only borrow a single file from it.
+WHOLE_COMPANION_ENGINES = {"ahenk"}
 
 
 def _direct_child(path: Path, root: Path) -> Path:
@@ -90,6 +94,16 @@ def _requirements(config: GenerationConfig) -> tuple[dict[str, set[str]], dict[s
     return dict(model_requirements), dict(runtime_requirements), owners
 
 
+def _whole_directory_users(config: GenerationConfig) -> dict[str, set[str]]:
+    users: dict[str, set[str]] = defaultdict(set)
+    for target in config.targets:
+        model = resolve_model(target.model_id)
+        users[model.directory].add(target.name)
+        if model.companion_directory and model.engine in WHOLE_COMPANION_ENGINES:
+            users[model.companion_directory].add(target.name)
+    return dict(users)
+
+
 def _prune_to_retained_files(directory: Path, retained: set[str]) -> None:
     keep = {(directory / relative).resolve() for relative in retained}
     missing = [path for path in keep if not path.is_file()]
@@ -119,7 +133,8 @@ def cleanup_completed_assets(
     for target_name in completed_targets:
         verify_target_completion(config, target_name, expected_count=expected_count)
 
-    model_requirements, runtime_requirements, owners = _requirements(config)
+    model_requirements, runtime_requirements, _owners = _requirements(config)
+    whole_users = _whole_directory_users(config)
     removed: list[Path] = []
     for directory, required_by in model_requirements.items():
         path = _direct_child(model_root / directory, model_root)
@@ -127,7 +142,11 @@ def cleanup_completed_assets(
         if not remaining:
             if safe_remove_staged_directory(path, model_root, verified=True, still_required=False):
                 removed.append(path)
-        elif owners.get(directory) in completed_targets and directory in RETAINED_DEPENDENCY_FILES and path.is_dir():
+        elif (
+            not (whole_users.get(directory, set()) - completed_targets)
+            and directory in RETAINED_DEPENDENCY_FILES
+            and path.is_dir()
+        ):
             _prune_to_retained_files(path, RETAINED_DEPENDENCY_FILES[directory])
 
     for engine, required_by in runtime_requirements.items():

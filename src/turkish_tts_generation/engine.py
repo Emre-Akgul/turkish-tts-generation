@@ -250,6 +250,14 @@ def create_default_registry() -> EngineRegistry:
         "higgs",
         "firered",
         "moss-tts-v1.5",
+        "seslen",
+        "ahenk",
+        "ahenk-cep",
+        "ema-lightning",
+        "yazgi",
+        "antalia-mini",
+        "qwen3-tts",
+        "zonos3",
     ):
         registry.register(name, lambda name=name: SubprocessEngine(name))
     return registry

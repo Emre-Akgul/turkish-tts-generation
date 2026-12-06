@@ -14,7 +14,7 @@ help:
 	@echo "  make download-models MODEL_ROOT=/path  Download all supported checkpoints"
 	@echo "  make setup-runtime ENGINE=voxcpm       Install one isolated engine runtime"
 	@echo "  make validate-prompts                  Validate the arena-v1 prompt bank"
-	@echo "  make dry-run-arena                     Plan all 2,160 arena-v1 artifacts"
+	@echo "  make dry-run-arena                     Plan all arena-v1 artifacts"
 
 setup:
 	uv sync
