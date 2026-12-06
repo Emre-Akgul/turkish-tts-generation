@@ -11,7 +11,8 @@ Claude generator agents wrote the rows, one agent per category, and Claude revie
 | `text` | What the models receive. Never altered. |
 | `category`, `length_bucket` | Quota cell. Buckets are measured in words: micro 1–3, short 4–10, medium 11–25, long 26–60, xlong 61–150. |
 | `phenomena` | 1–4 tags from a closed vocabulary, used for analysis by phenomenon. |
-| `expected_readings` | Every acceptable spoken form, with digits, symbols and acronyms written out. `null` when nothing needs normalizing. Diagnostic only; never synthesized. |
+| `expected_readings` | Standard spoken form for colloquial-spelling rows, otherwise `null`. Diagnostic only; never synthesized. |
+| `written_form` | The original written form (with digits, symbols or acronyms) for rows whose `text` was normalized, otherwise `null`. Diagnostic only; never synthesized. |
 | `style` | The natural delivery (neutral, conversational, excited, angry, sad, sarcastic, whisper, formal). For analysis only. |
 | `hard` | Rows that the generator expects many models to get wrong (61 of 200). |
 | `pair_id` | Links the two halves of a minimal pair (mI focus, comma meaning, circumflex). |
