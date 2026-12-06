@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := help
 
-.PHONY: help setup format lint types test check clean download-models setup-runtime validate-prompts dry-run-arena
+.PHONY: help setup format lint types test check clean download-models setup-runtime validate-prompts validate-prompts-v2 generate-prompts-v2 dry-run-arena
 
 help:
 	@echo "Available commands:"
@@ -14,6 +14,8 @@ help:
 	@echo "  make download-models MODEL_ROOT=/path  Download all supported checkpoints"
 	@echo "  make setup-runtime ENGINE=voxcpm       Install one isolated engine runtime"
 	@echo "  make validate-prompts                  Validate the arena-v1 prompt bank"
+	@echo "  make validate-prompts-v2               Validate the arena-v2 prompt bank"
+	@echo "  make generate-prompts-v2               Regenerate the arena-v2 bank with Claude (needs credentials)"
 	@echo "  make dry-run-arena                     Plan all arena-v1 artifacts"
 
 setup:
@@ -27,6 +29,12 @@ setup-runtime:
 
 validate-prompts:
 	uv run tts-validate-prompts data/turkish_arena_v1.jsonl
+
+validate-prompts-v2:
+	uv run tts-validate-prompts data/turkish_arena_v2.jsonl
+
+generate-prompts-v2:
+	uv run scripts/generate_arena_v2.py --out data/turkish_arena_v2.jsonl
 
 dry-run-arena:
 	uv run tts-generate --config configs/arena-v1.yaml --dry-run
