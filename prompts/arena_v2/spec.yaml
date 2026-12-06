@@ -7,6 +7,7 @@ version: v2
 total: 200
 id_prefix: tr-arena-v2-
 
+# Text is always fully normalized: no digits, symbols, abbreviations or raw acronyms.
 # Words = whitespace tokens that contain at least one letter or digit.
 length_buckets:
   micro: [1, 3]

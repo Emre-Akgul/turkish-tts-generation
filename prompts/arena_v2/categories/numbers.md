@@ -1,16 +1,16 @@
 # Category: numbers (Numbers)
 
-**Goal:** test number normalization. The hardest part of Turkish is the **suffix after a numeral**, which must agree with the spoken number (5'te → beşte, 6'da → altıda, 40'ı → kırkı, 3'üncü → üçüncü, 1000'den → binden).
+**Goal:** test how models speak number words, not number normalization. Every number is already written out in words in `text` (beşte, altıda, kırkı, üçüncü, binden, iki buçuk milyon). Never write digits or Roman numerals.
 
 ## Must cover across the batch
 - numeral_suffix_harmony in at least 6 rows, with varied suffixes (-de/-da/-te/-ta, -den/-dan, -e/-a, -i/-ı/-u/-ü, -in/-ın, -lik/-lık).
-- At least 2 rows with ordinals in both styles (3. kat, 3'üncü kat, 5'inci).
-- At least 2 rows with Roman numerals (XIX. yüzyıl, II. Dünya Savaşı, III. Selim, Bölüm IV).
-- At least 1 row each with: fractions (½, 3/4, "üçte bir" as digits), decimals with a comma (4,75), ranges (3-5 gün, 10–15 kişi), negative numbers (-12), large numbers (2,5 milyon, 1.250.000), fictional phone numbers (0532 000 12 34), and sports scores (2-1, 98-87).
+- At least 2 rows with ordinals (üçüncü kat, beşinci sıra).
+- At least 2 rows with historical ordinals written out (on dokuzuncu yüzyıl, İkinci Dünya Savaşı, Üçüncü Selim).
+- At least 1 row each with, all in words: fractions (dörtte üç, yarım), decimals (dört virgül yetmiş beş), ranges (üç beş gün, on on beş kişi), negative numbers (eksi on iki), large numbers (iki buçuk milyon, bir milyon iki yüz elli bin), a fictional phone number read in groups (sıfır beş yüz otuz iki, sıfır sıfır sıfır...), and sports scores (iki bir, doksan sekize seksen yedi).
 - Natural contexts: sports, shopping, recipes, school, apartment numbers, statistics in daily talk.
 
 ## expected_readings
-Required for every row. Give all common variants (3/4 → "dörtte üç"; 0532 → "sıfır beş yüz otuz iki" and "sıfır beş üç iki").
+Always `null`: `text` is already the spoken form.
 
 ## Tags to use
 cardinal, ordinal, roman_numeral, fraction, decimal, range, negative_number, large_number, phone_number, score, numeral_suffix_harmony.
