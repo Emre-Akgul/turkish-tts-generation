@@ -20,7 +20,7 @@ Usage::
 
     ant auth login   # or set ANTHROPIC_API_KEY
     uv run scripts/generate_arena_v2.py --out data/turkish_arena_v2.jsonl
-    uv run scripts/generate_arena_v2.py --categories numbers phonology --resume   # redo two categories
+    uv run scripts/generate_arena_v2.py --categories news phonology --resume   # redo two categories
 """
 
 from __future__ import annotations
