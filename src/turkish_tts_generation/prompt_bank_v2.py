@@ -22,17 +22,17 @@ REVIEW_STATUSES = frozenset({"llm_reviewed", "native_reviewed"})
 BUCKET_ORDER = ("micro", "short", "medium", "long", "xlong")
 LENGTH_RANGES = {"micro": (1, 3), "short": (4, 10), "medium": (11, 25), "long": (26, 60), "xlong": (61, 150)}
 CATEGORY_QUOTAS: dict[str, dict[str, int]] = {
-    "codeswitch": {"micro": 0, "short": 6, "medium": 8, "long": 2, "xlong": 0},
+    "codeswitch": {"micro": 0, "short": 7, "medium": 8, "long": 3, "xlong": 0},
     "phonology": {"micro": 1, "short": 9, "medium": 7, "long": 1, "xlong": 0},
     "conversational": {"micro": 2, "short": 5, "medium": 6, "long": 3, "xlong": 0},
     "questions": {"micro": 1, "short": 9, "medium": 3, "long": 2, "xlong": 0},
     "expressive": {"micro": 3, "short": 5, "medium": 4, "long": 2, "xlong": 0},
-    "longform": {"micro": 0, "short": 0, "medium": 0, "long": 3, "xlong": 2},
-    "news": {"micro": 0, "short": 0, "medium": 1, "long": 2, "xlong": 0},
-    "dialogue": {"micro": 0, "short": 0, "medium": 4, "long": 2, "xlong": 2},
+    "longform": {"micro": 0, "short": 0, "medium": 0, "long": 4, "xlong": 10},
+    "news": {"micro": 0, "short": 0, "medium": 4, "long": 5, "xlong": 5},
+    "dialogue": {"micro": 0, "short": 0, "medium": 4, "long": 5, "xlong": 3},
     "names_places": {"micro": 0, "short": 3, "medium": 6, "long": 1, "xlong": 0},
     "punctuation": {"micro": 0, "short": 2, "medium": 5, "long": 2, "xlong": 2},
-    "assistant_announce": {"micro": 2, "short": 0, "medium": 1, "long": 0, "xlong": 0},
+    "assistant_announce": {"micro": 3, "short": 4, "medium": 2, "long": 1, "xlong": 0},
 }
 STYLES = frozenset({"neutral", "conversational", "excited", "angry", "sad", "sarcastic", "whisper", "formal"})
 PHENOMENA = frozenset(
