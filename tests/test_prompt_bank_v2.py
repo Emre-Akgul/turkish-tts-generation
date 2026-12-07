@@ -36,8 +36,8 @@ def _write(tmp_path: Path, rows: list[dict[str, Any]]) -> Path:
 def test_v2_prompt_bank_contract() -> None:
     summary = load_and_validate_prompt_bank_v2(PROMPT_BANK)
 
-    assert summary.count == 156
-    assert summary.lengths == {"micro": 10, "short": 44, "medium": 51, "long": 31, "xlong": 20}
+    assert summary.count == 154
+    assert summary.lengths == {"micro": 10, "short": 43, "medium": 51, "long": 30, "xlong": 20}
     assert len(summary.sha256) == 64
 
 
@@ -60,7 +60,7 @@ def test_every_category_has_a_brief() -> None:
 
 def test_cli_dispatches_on_version(capsys: pytest.CaptureFixture[str]) -> None:
     assert main([str(PROMPT_BANK)]) == 0
-    assert capsys.readouterr().out.startswith("prompts=156 ")
+    assert capsys.readouterr().out.startswith("prompts=154 ")
 
 
 def test_word_count_ignores_punctuation_tokens() -> None:

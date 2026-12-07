@@ -22,7 +22,7 @@ REVIEW_STATUSES = frozenset({"llm_reviewed", "native_reviewed"})
 BUCKET_ORDER = ("micro", "short", "medium", "long", "xlong")
 LENGTH_RANGES = {"micro": (1, 3), "short": (4, 10), "medium": (11, 25), "long": (26, 60), "xlong": (61, 150)}
 CATEGORY_QUOTAS: dict[str, dict[str, int]] = {
-    "codeswitch": {"micro": 0, "short": 7, "medium": 8, "long": 3, "xlong": 0},
+    "codeswitch": {"micro": 0, "short": 6, "medium": 8, "long": 2, "xlong": 0},
     "phonology": {"micro": 1, "short": 9, "medium": 7, "long": 1, "xlong": 0},
     "conversational": {"micro": 2, "short": 5, "medium": 6, "long": 3, "xlong": 0},
     "questions": {"micro": 1, "short": 9, "medium": 4, "long": 2, "xlong": 0},
