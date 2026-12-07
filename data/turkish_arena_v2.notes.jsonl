@@ -60,95 +60,60 @@
 {"id": "tr-arena-v2-0060", "note": "Embedded question; must be read as a plain statement without question intonation.", "review": "fix", "review_reason": "Tag 'circumflex_pair' is wrong: 'hâlâ' appears alone with no contrasting member; removed it."}
 {"id": "tr-arena-v2-0061", "note": "Rhetorical question with muyum; the reader should sound reproachful rather than genuinely asking.", "review": "keep", "review_reason": "Passes all checks."}
 {"id": "tr-arena-v2-0062", "note": "Wh-question late in the sentence after a statement clause; the prosody must switch to a question at 'ne zaman'.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0063", "note": "Alternative question on clock times with suffixed numerals and miydi, followed by a second yes/no question.", "review": "fix", "review_reason": "Reading started with lowercase 'pazartesi'; capitalized to match the text."}
-{"id": "tr-arena-v2-0064", "note": "Surprised echo question with focus on 'emekli', then an exclamation in a different prosody.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0065", "note": "Polite invitation question with misiniz followed by statement context; question rise only on the first sentence.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0066", "note": "Two linked questions: a non-initial wh-question with an alternative follow-up, then a mid-sentence focus mI.", "review": "fix", "review_reason": "'kimden öğrendin' (from whom) clashes with non-person options 'mesajından mı ... ekrandan mı'; changed to 'nereden'."}
-{"id": "tr-arena-v2-0067", "note": "Standalone joyful exclamation with a celebratory interjection.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0068", "note": "Short regretful exclamation; the interjection should sound disappointed, not cheerful.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0069", "note": "Indignant two-word outburst that needs an exasperated tone.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0070", "note": "Sudden alarm followed by an urgent call to action.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0071", "note": "Hushed, secretive delivery; models tend to read it at full volume.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0072", "note": "Delighted disbelief carried through a yes/no question.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0073", "note": "Frustrated rhetorical complaint opened by an exasperated interjection.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0074", "note": "Positive words with ironic intent; a flat cheerful reading misses the sarcasm.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0075", "note": "Wistful regret trailing off into an ellipsis.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0076", "note": "Building customer frustration that peaks at the final exclamation.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0077", "note": "Nostalgic joy introduced by an admiring interjection.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0078", "note": "Rapid urgent warning made of short imperative chunks.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0079", "note": "Sustained sarcasm across a short narrative; praise words must sound bitter.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0080", "note": "Quiet melancholy that must be held across several sentences without stage directions.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0081", "note": "Imperative how-to steps with an embedded duration; tests steady pacing across clauses.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0082", "note": "Late-night radio host monologue; tests warm, consistent delivery over several sentences.", "review": "fix", "review_reason": "Tag \"informal_register\" is wrong: the radio monologue is warm but standard broadcast register; tag removed."}
-{"id": "tr-arena-v2-0083", "note": "Short explanation of how dew forms; tests explanatory prosody and the circumflex in hâle.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0084", "note": "Short fictional scene with two speakers inside narration; tests voice shifts and a mI question.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0085", "note": "Personal childhood memory opening with a year; tests drift and the reflective ending.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0086", "note": "Children's story opening with a whispered quote; tests storytelling tone held to the end.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0087", "note": "Museum guide paragraph mixing MÖ, an ordinal century, a decade suffix and a unit inside long narration.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0088", "note": "Book-blurb summary in the narrative present, opening with a place and year; tests blurb cadence.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0089", "note": "Full recipe in imperative steps with a decimal quantity and a time range; tests normalization under drift.", "review": "keep", "review_reason": "Passes all checks.", "normalization_note": "25-30 range read colloquially as 'yirmi beş, otuz'."}
-{"id": "tr-arena-v2-0090", "note": "Podcast host monologue with a quoted listener message and podcast'inin; tests conversational flow over a long turn.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0091", "note": "Natural-process explanation of honey making with suffixed percentages mid-paragraph.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0092", "note": "Fictional night scene with alternating speakers and a suffixed clock time at the very start.", "review": "keep", "review_reason": "Passes all checks.", "normalization_note": "23.40'tı rendered in narrative clock speech 'on ikiye yirmi vardı'."}
-{"id": "tr-arena-v2-0093", "note": "Travel guide paragraph with place-name suffixes, a suffixed year and an acronym read as a word.", "review": "fix", "review_reason": "TDK spells the compound \"arnavutkaldırımı\" as one word, so \"arnavut kaldırımlı\" became \"arnavutkaldırımlı\"; added the common \"Yunesko\" reading of UNESCO.", "normalization_note": "UNESCO written as word-acronym 'Unesco'."}
-{"id": "tr-arena-v2-0094", "note": "Childhood fishing memory in past tense with a whispered quote and a suffixed early-morning time.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0095", "note": "Long institution name with genitive suffix in a weather advisory.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0096", "note": "Acronym read as a word with a front-vowel genitive suffix.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0097", "note": "Match score written with a hyphen must not be read as minus or a range.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0098", "note": "Dotted clock times in a health-service notice.", "review": "keep", "review_reason": "Passes all checks.", "normalization_note": "Added 'saat' so the bare hours read naturally."}
-{"id": "tr-arena-v2-0099", "note": "Transport news with a quoted statement from a generic official.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0100", "note": "Science story with a dotted thousands separator and indirect attribution.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0101", "note": "Percent sign before the number with a possessive suffix: yüzde altmış ikisi.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0102", "note": "Sentence-initial decade with plural and genitive suffixes, then a quoted statement.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0103", "note": "Education news with a ministry name, a circumflex and a long agglutinated verb.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0104", "note": "Weather and transport story with clock times, a speed and a negative temperature.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0105", "note": "Technology and local-services story with a quote containing a percent with suffix.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0106", "note": "Sport story with several hyphenated scores and dotted ordinals in one paragraph.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0107", "note": "Health-services story with a letter-spelled acronym, a short service number and a ministry name with dative.", "review": "keep", "review_reason": "Passes all checks.", "normalization_note": "MHRS as letter names; ALO 182 as 'Alo yüz seksen iki'."}
-{"id": "tr-arena-v2-0108", "note": "Local-government story with numeral and clock-time suffixes and an acronym read as a word.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0109", "note": "Reporting verb interrupts the quote; the voice must step out to narrator and back into the aunt's line.", "review": "fix", "review_reason": "Logic gap: leaving soup \"ocakta\" does not explain why it went cold, and \"dedi annem\" mirrors the brief's own example; rewritten to \"çorbayı sen gelince pişirirdim\" with \"dedi teyzem\"."}
-{"id": "tr-arena-v2-0110", "note": "Em-dash market exchange alternating question, statement, echo question and exclamation.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0111", "note": "Children's game: shouted quote, then an unmarked change of speaker that needs a clear turn shift.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0112", "note": "Three-turn phone call in em-dash style with a mI question and a short closing turn.", "review": "fix", "review_reason": "Contradiction: after \"Sesin gelmiyor\" the other side is answered normally; changed to \"Sesin kesik kesik geliyor\"."}
-{"id": "tr-arena-v2-0113", "note": "Taxi ride with three quoted turns, each closed by a different reporting verb.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0114", "note": "Five-turn doctor's visit with a decimal temperature at the start of a turn.", "review": "fix", "review_reason": "Tag \"procedural\" does not fit a doctor-patient exchange; removed."}
-{"id": "tr-arena-v2-0115", "note": "Office exchange alternating question, statement, echo question and exclamation across quote boundaries.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0116", "note": "Whispered family turns with an interrupted quote, then a third speaker calling out loudly.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0117", "note": "Four-turn grocery exchange with prices spoken inside a shopkeeper's turn.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0118", "note": "Late-night phone call narrated in the past with four quoted turns and two interrupted quotes.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0119", "note": "Five-turn ticket-office dialogue mixing clock times, a price and a closing alternative question.", "review": "keep", "review_reason": "Passes all checks.", "normalization_note": "Train departure times kept in 24-hour 'sefer' style as a ticket clerk says them."}
-{"id": "tr-arena-v2-0120", "note": "Five-turn family kitchen scene with question, exclamation and statement turns and an interrupted closing quote.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0121", "note": "Place name Bebek (initial stress) next to the common noun bebek (final stress).", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0122", "note": "Name with ç, ğ and ö plus a compound city name with an ablative suffix.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0123", "note": "City Ordu takes initial stress, unlike the common noun ordu.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0124", "note": "Name with ş and ğ plus the long compound city name Afyonkarahisar with a suffix.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0125", "note": "Regnal Roman numeral II. must be read as ordinal ikinci; Edirne has initial stress.", "review": "fix", "review_reason": "Most speakers pronounce the sultan's name \"Beyazıt\"; added the \"İkinci Beyazıt\" reading next to \"İkinci Bayezid\"."}
-{"id": "tr-arena-v2-0126", "note": "Istanbul districts and a landmark with case suffixes.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0127", "note": "Non-final stress in İzmir, Antalya and Denizli with suffixes.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0128", "note": "Two names with ş, ı, ç and ğ, plus Trabzon with initial stress.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0129", "note": "Compound district name Doğubayazıt and a historic landmark with suffixes.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0130", "note": "Surnames with dative suffixes and the dotless I in the given name Ilgın.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0131", "note": "Ottoman historical names in genitive and a suffixed year.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0132", "note": "Chain of long compound place names in southeastern Turkey with varied case suffixes.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0133", "note": "With the comma 'Anne' is a vocative (telling mother that dad came home), so a pause is needed after it.", "review": "reject", "review_reason": "Near-verbatim copy of the brief's own example \"Bakan, yardımcısı ve danışmanı ...\", a well-known textbook comma sentence; replaced with an original vocative pair."}
-{"id": "tr-arena-v2-0134", "note": "Without the comma 'anne babam' means 'my parents' and must be read as one phrase without a pause.", "review": "reject", "review_reason": "Second half of the copied \"Bakan yardımcısı\" textbook pair; replaced together with its partner."}
-{"id": "tr-arena-v2-0135", "note": "The comma makes 'genç' the subject (the young man waved to the woman), requiring a pause after it.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0136", "note": "Without the comma 'genç kadına' is one phrase (waved to the young woman) and should flow without a break.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0137", "note": "Ellipses mark hesitant pauses that should be audible, not skipped or read as a full stop.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0138", "note": "Colon introduces a list; tests the pause at the colon and list intonation across the commas.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0139", "note": "Spaced em dashes set off a conditional aside that needs lowered pitch and pauses on both sides.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0140", "note": "Parenthetical aside followed by a colon introducing an explanation; tests phrasing and pitch reset.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0141", "note": "Dash aside inside a narrative and an ellipsis marking a trailing, unfinished thought before a new sentence.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0142", "note": "Inline numbered enumeration '1)' and '2)' must be read as list markers, not skipped or read as 'bir parantez'.", "review": "keep", "review_reason": "Passes all checks.", "normalization_note": "List markers 1) 2) spoken as 'birincisi, ... ikincisi, ...'."}
-{"id": "tr-arena-v2-0143", "note": "Building notice with a colon list, a long parenthetical and a semicolon; tests sustained phrasing across sentences.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0144", "note": "Step-by-step instructions with word enumeration, a colon and a dash aside nested inside a conditional.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0145", "note": "Plain two-word assistant confirmation as a clean control.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0146", "note": "Short imperative voice command with soft g.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0147", "note": "Terse timer status with a colon and a numeral.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0148", "note": "Standard turn-by-turn navigation instruction with a distance.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0149", "note": "Platform announcement where '3.' must be read as an ordinal with the ablative suffix.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0150", "note": "Assistant confirmation plus follow-up alternative question, with a suffixed clock time.", "review": "fix", "review_reason": "\"yarın 07.30'a mı kurayım, her sabaha mı?\" pits a time against \"her sabaha\", which no assistant would say; rephrased as \"Alarmı 07.30'a kuruyorum; her sabah mı, yalnızca yarın mı?\"."}
-{"id": "tr-arena-v2-0151", "note": "Phone status message with a prefixed percent sign.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0152", "note": "Building safety announcement with a semicolon pause and a single-letter car park name.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0153", "note": "Navigation with a highway code D-100 that should be read 'de yüz', not with the hyphen spoken.", "review": "keep", "review_reason": "Passes all checks.", "normalization_note": "D-100 read as 'de yüz'."}
-{"id": "tr-arena-v2-0154", "note": "Metro disruption announcement with a line code, a frequency and an ordinal exit number.", "review": "keep", "review_reason": "Passes all checks.", "normalization_note": "M4 read as 'em dört' as in Istanbul usage; route dash removed."}
+{"id": "tr-arena-v2-0063", "note": "Surprised echo question with focus on 'emekli', then an exclamation in a different prosody.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0064", "note": "Polite invitation question with misiniz followed by statement context; question rise only on the first sentence.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0065", "note": "Two linked questions: a non-initial wh-question with an alternative follow-up, then a mid-sentence focus mI.", "review": "fix", "review_reason": "'kimden öğrendin' (from whom) clashes with non-person options 'mesajından mı ... ekrandan mı'; changed to 'nereden'."}
+{"id": "tr-arena-v2-0066", "note": "Standalone joyful exclamation with a celebratory interjection.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0067", "note": "Short regretful exclamation; the interjection should sound disappointed, not cheerful.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0068", "note": "Indignant two-word outburst that needs an exasperated tone.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0069", "note": "Sudden alarm followed by an urgent call to action.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0070", "note": "Hushed, secretive delivery; models tend to read it at full volume.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0071", "note": "Delighted disbelief carried through a yes/no question.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0072", "note": "Frustrated rhetorical complaint opened by an exasperated interjection.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0073", "note": "Positive words with ironic intent; a flat cheerful reading misses the sarcasm.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0074", "note": "Wistful regret trailing off into an ellipsis.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0075", "note": "Building customer frustration that peaks at the final exclamation.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0076", "note": "Nostalgic joy introduced by an admiring interjection.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0077", "note": "Rapid urgent warning made of short imperative chunks.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0078", "note": "Sustained sarcasm across a short narrative; praise words must sound bitter.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0079", "note": "Quiet melancholy that must be held across several sentences without stage directions.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0080", "note": "Late-night radio host monologue; tests warm, consistent delivery over several sentences.", "review": "fix", "review_reason": "Tag \"informal_register\" is wrong: the radio monologue is warm but standard broadcast register; tag removed."}
+{"id": "tr-arena-v2-0081", "note": "Short explanation of how dew forms; tests explanatory prosody and the circumflex in hâle.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0082", "note": "Short fictional scene with two speakers inside narration; tests voice shifts and a mI question.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0083", "note": "Children's story opening with a whispered quote; tests storytelling tone held to the end.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0084", "note": "Podcast host monologue with a quoted listener message and podcast'inin; tests conversational flow over a long turn.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0085", "note": "Long institution name with genitive suffix in a weather advisory.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0086", "note": "Transport news with a quoted statement from a generic official.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0087", "note": "Education news with a ministry name, a circumflex and a long agglutinated verb.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0088", "note": "Reporting verb interrupts the quote; the voice must step out to narrator and back into the aunt's line.", "review": "fix", "review_reason": "Logic gap: leaving soup \"ocakta\" does not explain why it went cold, and \"dedi annem\" mirrors the brief's own example; rewritten to \"çorbayı sen gelince pişirirdim\" with \"dedi teyzem\"."}
+{"id": "tr-arena-v2-0089", "note": "Em-dash market exchange alternating question, statement, echo question and exclamation.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0090", "note": "Children's game: shouted quote, then an unmarked change of speaker that needs a clear turn shift.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0091", "note": "Three-turn phone call in em-dash style with a mI question and a short closing turn.", "review": "fix", "review_reason": "Contradiction: after \"Sesin gelmiyor\" the other side is answered normally; changed to \"Sesin kesik kesik geliyor\"."}
+{"id": "tr-arena-v2-0092", "note": "Office exchange alternating question, statement, echo question and exclamation across quote boundaries.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0093", "note": "Whispered family turns with an interrupted quote, then a third speaker calling out loudly.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0094", "note": "Late-night phone call narrated in the past with four quoted turns and two interrupted quotes.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0095", "note": "Five-turn family kitchen scene with question, exclamation and statement turns and an interrupted closing quote.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0096", "note": "Place name Bebek (initial stress) next to the common noun bebek (final stress).", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0097", "note": "Name with ç, ğ and ö plus a compound city name with an ablative suffix.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0098", "note": "City Ordu takes initial stress, unlike the common noun ordu.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0099", "note": "Name with ş and ğ plus the long compound city name Afyonkarahisar with a suffix.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0100", "note": "Istanbul districts and a landmark with case suffixes.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0101", "note": "Non-final stress in İzmir, Antalya and Denizli with suffixes.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0102", "note": "Two names with ş, ı, ç and ğ, plus Trabzon with initial stress.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0103", "note": "Compound district name Doğubayazıt and a historic landmark with suffixes.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0104", "note": "Surnames with dative suffixes and the dotless I in the given name Ilgın.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0105", "note": "Chain of long compound place names in southeastern Turkey with varied case suffixes.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0106", "note": "With the comma 'Anne' is a vocative (telling mother that dad came home), so a pause is needed after it.", "review": "reject", "review_reason": "Near-verbatim copy of the brief's own example \"Bakan, yardımcısı ve danışmanı ...\", a well-known textbook comma sentence; replaced with an original vocative pair."}
+{"id": "tr-arena-v2-0107", "note": "Without the comma 'anne babam' means 'my parents' and must be read as one phrase without a pause.", "review": "reject", "review_reason": "Second half of the copied \"Bakan yardımcısı\" textbook pair; replaced together with its partner."}
+{"id": "tr-arena-v2-0108", "note": "The comma makes 'genç' the subject (the young man waved to the woman), requiring a pause after it.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0109", "note": "Without the comma 'genç kadına' is one phrase (waved to the young woman) and should flow without a break.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0110", "note": "Ellipses mark hesitant pauses that should be audible, not skipped or read as a full stop.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0111", "note": "Colon introduces a list; tests the pause at the colon and list intonation across the commas.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0112", "note": "Spaced em dashes set off a conditional aside that needs lowered pitch and pauses on both sides.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0113", "note": "Parenthetical aside followed by a colon introducing an explanation; tests phrasing and pitch reset.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0114", "note": "Dash aside inside a narrative and an ellipsis marking a trailing, unfinished thought before a new sentence.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0115", "note": "Building notice with a colon list, a long parenthetical and a semicolon; tests sustained phrasing across sentences.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0116", "note": "Step-by-step instructions with word enumeration, a colon and a dash aside nested inside a conditional.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0117", "note": "Plain two-word assistant confirmation as a clean control.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0118", "note": "Short imperative voice command with soft g.", "review": "keep", "review_reason": "Passes all checks."}
+{"id": "tr-arena-v2-0119", "note": "Building safety announcement with a semicolon pause and a single-letter car park name.", "review": "keep", "review_reason": "Passes all checks."}

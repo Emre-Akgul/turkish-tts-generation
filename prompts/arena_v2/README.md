@@ -4,7 +4,7 @@ This directory holds everything used to generate `data/turkish_arena_v2.jsonl` w
 
 | File | Role |
 | --- | --- |
-| `spec.yaml` | Single source of truth: the 154-row quota per category and length bucket, the length ranges, styles, and the closed phenomenon vocabulary. |
+| `spec.yaml` | Single source of truth: the 119-row quota per category and length bucket, the length ranges, styles, and the closed phenomenon vocabulary. |
 | `generator_system.md` | System prompt for generator agents: what a good row is, the hard rules (no padding, no meta-text, measured length, TDK spelling, no real personal data), and the row fields. |
 | `reviewer_system.md` | System prompt for reviewer agents: 8 checks and keep / fix / reject verdicts. |
 | `categories/*.md` | One brief per category: its goal, the minimum coverage each phenomenon must get, tags, seed examples (tone only) and things to avoid. |
