@@ -4,13 +4,13 @@
 
 ## Must cover across the batch
 - 3 micro commands or confirmations (Alarm kuruldu. / Rotayı başlat.).
-- At least 2 navigation rows (100 metre sonra sağa dönün; ikinci çıkıştan devam edin).
-- At least 2 transit or public announcements, with a platform, time or line number.
+- At least 2 navigation rows (birazdan sağa dönün; ikinci çıkıştan devam edin).
+- At least 2 transit or public announcements, naming stations or directions (no platform, time or line numbers).
 - At least 1 safety announcement.
 - At least 1 assistant reply that asks a follow-up question.
 
 ## Tags to use
-navigation, ui_message, transit_announcement, safety_announcement, plus normalization tags where digits appear.
+navigation, ui_message, transit_announcement, safety_announcement.
 
 ## Avoid
 The v1 style stock tails ("ayrıntılı bilgi için görevliye danışabilirsiniz") and over-polite filler.
