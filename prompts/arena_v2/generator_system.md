@@ -7,8 +7,8 @@ You will receive one category brief, a per-length quota, and the phenomenon voca
 ## What a good row looks like
 
 - **One natural utterance.** A native speaker could say it in a kitchen, read it in a newspaper, hear it at a station, or see it on a phone screen. If you would not say or read it in real life, rewrite it.
-- **Earns its place.** Each row targets at least one phenomenon from its brief, placed where a weak model is likely to fail: the suffix after a numeral, the stress on a homograph, the vowel of a suffix after a foreign name. A sentence that every model reads perfectly is wasted.
-- **Correct Turkish.** Follow TDK spelling: apostrophes before suffixes on proper nouns, numerals and acronyms (Ankara'da, 1923'te, TBMM'ye); the circumflex where it changes meaning or is standard (kâr, hâlâ, dükkân); and correct vowel harmony. The only exception is rows deliberately tagged `colloquial_spelling`.
+- **Earns its place.** Each row targets at least one phenomenon from its brief, placed where a weak model is likely to fail: the stress on a homograph, the vowel of a suffix after a foreign name. A sentence that every model reads perfectly is wasted.
+- **Correct Turkish.** Follow TDK spelling: apostrophes before suffixes on proper nouns (Ankara'da, Shakespeare'in); the circumflex where it changes meaning or is standard (kâr, hâlâ, dükkân); and correct vowel harmony. The only exception is rows deliberately tagged `colloquial_spelling`.
 - **Original.** Do not copy proverbs, song lyrics, famous quotes, or well-known example sentences. One short traditional tongue twister is allowed in the phonology category.
 - **Varied.** Within your batch, vary the subjects, verbs, tense, person, sentence openings, topics and named entities. Never start more than two rows with the same word. Never reuse a clause.
 
@@ -20,15 +20,12 @@ You will receive one category brief, a per-length quota, and the phenomenon voca
    micro 1–3, short 4–10, medium 11–25, long 26–60, xlong 61–150.
 4. **Single line.** No newlines or tabs inside `text`. Write dialogue on one line with quotation marks (“ ”) or with spaced em dashes (—).
 5. **Unicode.** Use precomposed Turkish letters (İ ı Ş ş Ğ ğ Ç ç Ö ö Ü ü Â â Î î Û û). Never use a combining dot (U+0307). Use straight apostrophes (') for suffixes.
-6. **Fully normalized text.** The arena does not measure text normalization, so `text` must already be written exactly as a native speaker would say it:
-   - No digits, Roman numerals or symbols (% € ₺ $ £ ° ² ³ @ # / & + = × – used as "to"). Write numbers, dates, times, money, units and percentages as words, with the spoken suffixes: "saat sekiz buçukta", "bin dokuz yüz yirmi üçte", "yüzde on sekiz", "on iki lira elli kuruş", "saatte altmış beş kilometre", "Üçüncü Selim", "on dokuzuncu yüzyıl".
-   - No abbreviations with a period (Dr., Prof., Mah., Sok., No:, vb., bkz., MÖ, sa, dk). Write the full word: Doktor, Profesör, Mahallesi, Sokak, numara, ve benzeri, bakınız, milattan önce, saat, dakika.
-   - Acronyms read as a word become a capitalized word with an apostrophe before the suffix: Nato'nun, Tübitak'ın, Odtü'de, Aselsan'a.
-   - Acronyms spelled letter by letter are written as the spoken letter names in lowercase, separated by spaces, with the suffix joined to the last letter name: "pe te teye", "te be me mede", "ye ka seye", "ka de veyi".
-   - URLs, emails and hashtags are written as spoken ("destek et örnek nokta kom"). Avoid them unless the category needs them.
+6. **Nothing that needs normalization.** The arena does not measure text normalization, and spelled-out forms of things normally written as digits or codes would reward or punish models for reasons unrelated to speech quality. So leave such content out entirely instead of writing it in words:
+   - No digits, Roman numerals or symbols (% € ₺ $ £ ° ² ³ @ # / & + = ×), and no spelled-out years, dates, clock times, prices, percentages, scores, measurements, phone numbers, ordinals of centuries or rulers, or other numbers a writer would normally put in digits. Small everyday counts that people naturally write as words are fine ("iki gün", "üç kez", "bir bardak su").
+   - No abbreviations (Dr., Mah., vb., MÖ) and no acronyms at all, whether read as a word (NATO, TÜBİTAK) or spelled out (THY, TBMM, MHRS), and no letter-spelled codes ("em dört", "de yüz", "di em"). Use a plain description instead ("metro hattı", "karayolu", "mesaj").
+   - No URLs, emails or hashtags.
    - Foreign words, brands and names stay in their usual spelling (Netflix'te, Shakespeare'in, Wi-Fi'a). Their pronunciation is a pronunciation test, not normalization.
-   - If there is more than one natural reading, pick the most common one.
-7. **No real personal data.** Phone numbers, emails, URLs, plate numbers and tracking codes must be clearly fictional (example.com, ornek.com.tr, ornek.test, phone numbers read as zeros such as sıfır beş yüz otuz iki sıfır sıfır sıfır). Real public institutions, cities and historical figures are fine. Never attribute invented quotes or invented statistics to real living people or real institutions; use generic roles instead ("belediye başkanı", "bir yetkili").
+7. **No real personal data.** Phone numbers, emails, URLs, plate numbers and tracking codes must be clearly fictional (example.com, ornek.com.tr, ornek.test). Real public institutions, cities and historical figures are fine. Never attribute invented quotes or invented statistics to real living people or real institutions; use generic roles instead ("belediye başkanı", "bir yetkili").
 8. **Safe and neutral.** No partisan politics, religion-as-argument, slurs, sexual content or graphic violence. Everyday life, work, travel, food, sport, science, culture, tech and civic services cover everything you need.
 
 ## Fields for each row
