@@ -77,11 +77,6 @@
 {"id": "tr-arena-v2-0077", "note": "Rapid urgent warning made of short imperative chunks.", "review": "keep", "review_reason": "Passes all checks."}
 {"id": "tr-arena-v2-0078", "note": "Sustained sarcasm across a short narrative; praise words must sound bitter.", "review": "keep", "review_reason": "Passes all checks."}
 {"id": "tr-arena-v2-0079", "note": "Quiet melancholy that must be held across several sentences without stage directions.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0080", "note": "Late-night radio host monologue; tests warm, consistent delivery over several sentences.", "review": "fix", "review_reason": "Tag \"informal_register\" is wrong: the radio monologue is warm but standard broadcast register; tag removed."}
-{"id": "tr-arena-v2-0081", "note": "Short explanation of how dew forms; tests explanatory prosody and the circumflex in hâle.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0082", "note": "Short fictional scene with two speakers inside narration; tests voice shifts and a mI question.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0083", "note": "Children's story opening with a whispered quote; tests storytelling tone held to the end.", "review": "keep", "review_reason": "Passes all checks."}
-{"id": "tr-arena-v2-0084", "note": "Podcast host monologue with a quoted listener message and podcast'inin; tests conversational flow over a long turn.", "review": "keep", "review_reason": "Passes all checks."}
 {"id": "tr-arena-v2-0085", "note": "Long institution name with genitive suffix in a weather advisory.", "review": "keep", "review_reason": "Passes all checks."}
 {"id": "tr-arena-v2-0086", "note": "Transport news with a quoted statement from a generic official.", "review": "keep", "review_reason": "Passes all checks."}
 {"id": "tr-arena-v2-0087", "note": "Education news with a ministry name, a circumflex and a long agglutinated verb.", "review": "keep", "review_reason": "Passes all checks."}
@@ -128,15 +123,6 @@
 {"id": "tr-arena-v2-0128", "note": "Weather-driven transport story with harbour official quote.", "review": "keep", "review_reason": "Number-free top-up row, reviewed for naturalness and normalization content."}
 {"id": "tr-arena-v2-0129", "note": "Environmental science story with long agglutinated nouns and a volunteer-work quote.", "review": "keep", "review_reason": "Number-free top-up row, reviewed for naturalness and normalization content."}
 {"id": "tr-arena-v2-0130", "note": "Education and culture story about a mobile library with a teacher's quote.", "review": "keep", "review_reason": "Number-free top-up row, reviewed for naturalness and normalization content."}
-{"id": "tr-arena-v2-0131", "note": "Short how-to with imperative verb chains.", "review": "keep", "review_reason": "Number-free top-up row, reviewed for naturalness and normalization content."}
-{"id": "tr-arena-v2-0132", "note": "Personal memory in habitual past with a quoted line and a nostalgic ending.", "review": "keep", "review_reason": "Number-free top-up row, reviewed for naturalness and normalization content."}
-{"id": "tr-arena-v2-0133", "note": "Fictional train scene with two speakers alternating inside narration; tests speaker voicing.", "review": "keep", "review_reason": "Number-free top-up row, reviewed for naturalness and normalization content."}
-{"id": "tr-arena-v2-0134", "note": "Recipe with chained imperatives and everyday measures in words only.", "review": "keep", "review_reason": "Number-free top-up row, reviewed for naturalness and normalization content."}
-{"id": "tr-arena-v2-0135", "note": "Museum-guide paragraph with evidential -mIş chain and rare loanwords like gusülhane and tırabzan.", "review": "keep", "review_reason": "Number-free top-up row, reviewed for naturalness and normalization content."}
-{"id": "tr-arena-v2-0136", "note": "Children's story opening with fairy-tale -mIş past, invented names with suffixes and exclamations.", "review": "keep", "review_reason": "Number-free top-up row, reviewed for naturalness and normalization content."}
-{"id": "tr-arena-v2-0137", "note": "Book-blurb summary in historical present with long relative clauses.", "review": "keep", "review_reason": "Number-free top-up row, reviewed for naturalness and normalization content."}
-{"id": "tr-arena-v2-0138", "note": "Explanation of a natural process with technical vocabulary and steady sentence rhythm.", "review": "keep", "review_reason": "Number-free top-up row, reviewed for naturalness and normalization content."}
-{"id": "tr-arena-v2-0139", "note": "Market scene with three distinct voices quoted inside first-person narration.", "review": "keep", "review_reason": "Number-free top-up row, reviewed for naturalness and normalization content."}
 {"id": "tr-arena-v2-0140", "note": "Short navigation confirmation.", "review": "keep", "review_reason": "Number-free top-up row, reviewed for naturalness and normalization content."}
 {"id": "tr-arena-v2-0141", "note": "Turn-by-turn navigation instruction without distances.", "review": "keep", "review_reason": "Number-free top-up row, reviewed for naturalness and normalization content."}
 {"id": "tr-arena-v2-0142", "note": "Metro announcement naming stations and a direction.", "review": "keep", "review_reason": "Number-free top-up row, reviewed for naturalness and normalization content."}
