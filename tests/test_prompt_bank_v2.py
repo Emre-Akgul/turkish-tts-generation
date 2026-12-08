@@ -36,8 +36,8 @@ def _write(tmp_path: Path, rows: list[dict[str, Any]]) -> Path:
 def test_v2_prompt_bank_contract() -> None:
     summary = load_and_validate_prompt_bank_v2(PROMPT_BANK)
 
-    assert summary.count == 152
-    assert summary.lengths == {"micro": 10, "short": 44, "medium": 49, "long": 29, "xlong": 20}
+    assert summary.count == 138
+    assert summary.lengths == {"micro": 10, "short": 44, "medium": 49, "long": 25, "xlong": 10}
     assert len(summary.sha256) == 64
 
 
@@ -60,7 +60,7 @@ def test_every_category_has_a_brief() -> None:
 
 def test_cli_dispatches_on_version(capsys: pytest.CaptureFixture[str]) -> None:
     assert main([str(PROMPT_BANK)]) == 0
-    assert capsys.readouterr().out.startswith("prompts=152 ")
+    assert capsys.readouterr().out.startswith("prompts=138 ")
 
 
 def test_word_count_ignores_punctuation_tokens() -> None:
@@ -135,4 +135,12 @@ def test_rejects_wrong_bucket(tmp_path: Path) -> None:
     row["length_bucket"] = "long"
 
     with pytest.raises(PromptBankError, match="does not match"):
+        load_and_validate_prompt_bank_v2(_write(tmp_path, rows))
+
+
+def test_ids_may_skip_retired_rows_but_must_increase(tmp_path: Path) -> None:
+    rows = _rows()
+    rows[0], rows[1] = rows[1], rows[0]
+
+    with pytest.raises(PromptBankError, match="strictly increasing"):
         load_and_validate_prompt_bank_v2(_write(tmp_path, rows))
