@@ -18,6 +18,7 @@ from turkish_tts_generation.prompt_bank import PromptBankError, PromptBankSummar
 
 VERSION = "v2"
 ID_PREFIX = "tr-arena-v2-"
+ID_PATTERN = re.compile(re.escape(ID_PREFIX) + r"(\d{4})")
 REVIEW_STATUSES = frozenset({"llm_reviewed", "native_reviewed"})
 BUCKET_ORDER = ("micro", "short", "medium", "long", "xlong")
 LENGTH_RANGES = {"micro": (1, 3), "short": (4, 10), "medium": (11, 25), "long": (26, 60), "xlong": (61, 150)}
@@ -27,7 +28,6 @@ CATEGORY_QUOTAS: dict[str, dict[str, int]] = {
     "conversational": {"micro": 2, "short": 5, "medium": 6, "long": 3, "xlong": 0},
     "questions": {"micro": 1, "short": 9, "medium": 3, "long": 2, "xlong": 0},
     "expressive": {"micro": 3, "short": 5, "medium": 4, "long": 2, "xlong": 0},
-    "longform": {"micro": 0, "short": 0, "medium": 0, "long": 4, "xlong": 10},
     "news": {"micro": 0, "short": 0, "medium": 4, "long": 5, "xlong": 5},
     "dialogue": {"micro": 0, "short": 0, "medium": 4, "long": 5, "xlong": 3},
     "names_places": {"micro": 0, "short": 3, "medium": 6, "long": 1, "xlong": 0},
@@ -241,8 +241,10 @@ def load_and_validate_prompt_bank_v2(path: Path) -> PromptBankSummary:
     if len(rows) != expected_count:
         raise PromptBankError(f"expected {expected_count} prompts, found {len(rows)}")
     ids = [row["id"] for row in rows]
-    if ids != [f"{ID_PREFIX}{index:04d}" for index in range(1, expected_count + 1)]:
-        raise PromptBankError(f"prompt IDs must be unique, ordered, and contiguous from {ID_PREFIX}0001")
+    # IDs stay stable when rows are retired, so gaps are allowed but order is not.
+    numbers = [int(match.group(1)) if (match := ID_PATTERN.fullmatch(row_id)) else -1 for row_id in ids]
+    if -1 in numbers or any(left >= right for left, right in zip(numbers, numbers[1:], strict=False)):
+        raise PromptBankError(f"prompt IDs must look like {ID_PREFIX}0001 and be strictly increasing")
 
     cells = Counter((row["category"], row["length_bucket"]) for row in rows)
     for category, buckets in CATEGORY_QUOTAS.items():

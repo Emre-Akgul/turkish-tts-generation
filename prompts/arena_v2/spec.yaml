@@ -4,7 +4,7 @@
 # numbers, and tests/test_prompt_bank_v2.py checks that the two stay in sync.
 
 version: v2
-total: 152
+total: 138
 id_prefix: tr-arena-v2-
 
 # Text is always fully normalized: no digits, symbols, abbreviations or raw acronyms.
@@ -23,7 +23,6 @@ categories:
   conversational:       {micro: 2, short: 5, medium: 6, long: 3, xlong: 0}
   questions:            {micro: 1, short: 9, medium: 3, long: 2, xlong: 0}
   expressive:           {micro: 3, short: 5, medium: 4, long: 2, xlong: 0}
-  longform:             {micro: 0, short: 0, medium: 0, long: 4, xlong: 10}
   news:                 {micro: 0, short: 0, medium: 4, long: 5, xlong: 5}
   dialogue:             {micro: 0, short: 0, medium: 4, long: 5, xlong: 3}
   names_places:         {micro: 0, short: 3, medium: 6, long: 1, xlong: 0}
