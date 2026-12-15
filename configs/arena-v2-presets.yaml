@@ -1,0 +1,144 @@
+# Arena v2 targets for every built-in (preset) voice of the models that ship them.
+# The preset already covered by configs/arena-v2.yaml is left out: supertonic-3 (F1),
+# anka-tts (male), seslen-tts (ayse) and yazgi-tts-1 (male-01). Clone-only models,
+# and the cloned xtts-v2/zonos3-mini targets there, are not repeated. Options match
+# the arena-v2 targets; only the voice differs.
+dataset:
+  path: json
+  data_files: ../data/turkish_arena_v2.jsonl
+  subset: null
+  revision: null
+  split: train
+  text_column: text
+  id_column: id
+  reference_audio_column: null
+  reference_text_column: null
+  speaker_id_column: null
+  shuffle: false
+  seed: 42
+  limit: null
+
+targets:
+  - {name: supertonic-3-f2, engine: supertonic, model_id: supertonic-3, batch_size: 1, device: cuda, dtype: float32, options: {seed: 42, language: "tr", voice: "F2", steps: 8, speed: 1.05}}
+  - {name: supertonic-3-f3, engine: supertonic, model_id: supertonic-3, batch_size: 1, device: cuda, dtype: float32, options: {seed: 42, language: "tr", voice: "F3", steps: 8, speed: 1.05}}
+  - {name: supertonic-3-f4, engine: supertonic, model_id: supertonic-3, batch_size: 1, device: cuda, dtype: float32, options: {seed: 42, language: "tr", voice: "F4", steps: 8, speed: 1.05}}
+  - {name: supertonic-3-f5, engine: supertonic, model_id: supertonic-3, batch_size: 1, device: cuda, dtype: float32, options: {seed: 42, language: "tr", voice: "F5", steps: 8, speed: 1.05}}
+  - {name: supertonic-3-m1, engine: supertonic, model_id: supertonic-3, batch_size: 1, device: cuda, dtype: float32, options: {seed: 42, language: "tr", voice: "M1", steps: 8, speed: 1.05}}
+  - {name: supertonic-3-m2, engine: supertonic, model_id: supertonic-3, batch_size: 1, device: cuda, dtype: float32, options: {seed: 42, language: "tr", voice: "M2", steps: 8, speed: 1.05}}
+  - {name: supertonic-3-m3, engine: supertonic, model_id: supertonic-3, batch_size: 1, device: cuda, dtype: float32, options: {seed: 42, language: "tr", voice: "M3", steps: 8, speed: 1.05}}
+  - {name: supertonic-3-m4, engine: supertonic, model_id: supertonic-3, batch_size: 1, device: cuda, dtype: float32, options: {seed: 42, language: "tr", voice: "M4", steps: 8, speed: 1.05}}
+  - {name: supertonic-3-m5, engine: supertonic, model_id: supertonic-3, batch_size: 1, device: cuda, dtype: float32, options: {seed: 42, language: "tr", voice: "M5", steps: 8, speed: 1.05}}
+  - {name: xtts-v2-claribel-dervla, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Claribel Dervla"}}
+  - {name: xtts-v2-daisy-studious, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Daisy Studious"}}
+  - {name: xtts-v2-gracie-wise, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Gracie Wise"}}
+  - {name: xtts-v2-tammie-ema, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Tammie Ema"}}
+  - {name: xtts-v2-alison-dietlinde, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Alison Dietlinde"}}
+  - {name: xtts-v2-ana-florence, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Ana Florence"}}
+  - {name: xtts-v2-annmarie-nele, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Annmarie Nele"}}
+  - {name: xtts-v2-asya-anara, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Asya Anara"}}
+  - {name: xtts-v2-brenda-stern, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Brenda Stern"}}
+  - {name: xtts-v2-gitta-nikolina, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Gitta Nikolina"}}
+  - {name: xtts-v2-henriette-usha, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Henriette Usha"}}
+  - {name: xtts-v2-sofia-hellen, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Sofia Hellen"}}
+  - {name: xtts-v2-tammy-grit, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Tammy Grit"}}
+  - {name: xtts-v2-tanja-adelina, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Tanja Adelina"}}
+  - {name: xtts-v2-vjollca-johnnie, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Vjollca Johnnie"}}
+  - {name: xtts-v2-andrew-chipper, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Andrew Chipper"}}
+  - {name: xtts-v2-badr-odhiambo, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Badr Odhiambo"}}
+  - {name: xtts-v2-dionisio-schuyler, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Dionisio Schuyler"}}
+  - {name: xtts-v2-royston-min, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Royston Min"}}
+  - {name: xtts-v2-viktor-eka, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Viktor Eka"}}
+  - {name: xtts-v2-abrahan-mack, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Abrahan Mack"}}
+  - {name: xtts-v2-adde-michal, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Adde Michal"}}
+  - {name: xtts-v2-baldur-sanjin, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Baldur Sanjin"}}
+  - {name: xtts-v2-craig-gutsy, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Craig Gutsy"}}
+  - {name: xtts-v2-damien-black, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Damien Black"}}
+  - {name: xtts-v2-gilberto-mathias, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Gilberto Mathias"}}
+  - {name: xtts-v2-ilkin-urbano, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Ilkin Urbano"}}
+  - {name: xtts-v2-kazuhiko-atallah, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Kazuhiko Atallah"}}
+  - {name: xtts-v2-ludvig-milivoj, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Ludvig Milivoj"}}
+  - {name: xtts-v2-suad-qasim, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Suad Qasim"}}
+  - {name: xtts-v2-torcull-diarmuid, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Torcull Diarmuid"}}
+  - {name: xtts-v2-viktor-menelaos, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Viktor Menelaos"}}
+  - {name: xtts-v2-zacharie-aimilios, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Zacharie Aimilios"}}
+  - {name: xtts-v2-nova-hogarth, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Nova Hogarth"}}
+  - {name: xtts-v2-maja-ruoho, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Maja Ruoho"}}
+  - {name: xtts-v2-uta-obando, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Uta Obando"}}
+  - {name: xtts-v2-lidiya-szekeres, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Lidiya Szekeres"}}
+  - {name: xtts-v2-chandra-macfarland, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Chandra MacFarland"}}
+  - {name: xtts-v2-szofi-granger, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Szofi Granger"}}
+  - {name: xtts-v2-camilla-holmstrom, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Camilla Holmström"}}
+  - {name: xtts-v2-lilya-stainthorpe, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Lilya Stainthorpe"}}
+  - {name: xtts-v2-zofija-kendrick, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Zofija Kendrick"}}
+  - {name: xtts-v2-narelle-moon, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Narelle Moon"}}
+  - {name: xtts-v2-barbora-maclean, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Barbora MacLean"}}
+  - {name: xtts-v2-alexandra-hisakawa, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Alexandra Hisakawa"}}
+  - {name: xtts-v2-alma-maria, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Alma María"}}
+  - {name: xtts-v2-rosemary-okafor, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Rosemary Okafor"}}
+  - {name: xtts-v2-ige-behringer, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Ige Behringer"}}
+  - {name: xtts-v2-filip-traverse, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Filip Traverse"}}
+  - {name: xtts-v2-damjan-chapman, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Damjan Chapman"}}
+  - {name: xtts-v2-wulf-carlevaro, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Wulf Carlevaro"}}
+  - {name: xtts-v2-aaron-dreschner, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Aaron Dreschner"}}
+  - {name: xtts-v2-kumar-dahl, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Kumar Dahl"}}
+  - {name: xtts-v2-eugenio-mataraci, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Eugenio Mataracı"}}
+  - {name: xtts-v2-ferran-simen, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Ferran Simen"}}
+  - {name: xtts-v2-xavier-hayasaka, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Xavier Hayasaka"}}
+  - {name: xtts-v2-luis-moray, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Luis Moray"}}
+  - {name: xtts-v2-marcos-rudaski, engine: xtts, model_id: xtts-v2, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, language: "tr", speaker_id: "Marcos Rudaski"}}
+  - {name: anka-tts-female, engine: anka-tts, model_id: anka-tts-v0.1, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, voice: "female"}}
+  - {name: seslen-tts-nehir, engine: seslen, model_id: seslen-tts, batch_size: 1, device: cpu, dtype: float32, options: {seed: 42, voice: "nehir", tone: "otomatik", style: "otomatik"}}
+  - {name: seslen-tts-ege, engine: seslen, model_id: seslen-tts, batch_size: 1, device: cpu, dtype: float32, options: {seed: 42, voice: "ege", tone: "otomatik", style: "otomatik"}}
+  - {name: seslen-tts-serdar, engine: seslen, model_id: seslen-tts, batch_size: 1, device: cpu, dtype: float32, options: {seed: 42, voice: "serdar", tone: "otomatik", style: "otomatik"}}
+  - {name: seslen-tts-zeynep, engine: seslen, model_id: seslen-tts, batch_size: 1, device: cpu, dtype: float32, options: {seed: 42, voice: "zeynep", tone: "otomatik", style: "otomatik"}}
+  - {name: seslen-tts-emre, engine: seslen, model_id: seslen-tts, batch_size: 1, device: cpu, dtype: float32, options: {seed: 42, voice: "emre", tone: "otomatik", style: "otomatik"}}
+  - {name: seslen-tts-selin, engine: seslen, model_id: seslen-tts, batch_size: 1, device: cpu, dtype: float32, options: {seed: 42, voice: "selin", tone: "otomatik", style: "otomatik"}}
+  - {name: seslen-tts-fatma, engine: seslen, model_id: seslen-tts, batch_size: 1, device: cpu, dtype: float32, options: {seed: 42, voice: "fatma", tone: "otomatik", style: "otomatik"}}
+  - {name: seslen-tts-hasan, engine: seslen, model_id: seslen-tts, batch_size: 1, device: cpu, dtype: float32, options: {seed: 42, voice: "hasan", tone: "otomatik", style: "otomatik"}}
+  - {name: seslen-tts-elif, engine: seslen, model_id: seslen-tts, batch_size: 1, device: cpu, dtype: float32, options: {seed: 42, voice: "elif", tone: "otomatik", style: "otomatik"}}
+  - {name: seslen-tts-can, engine: seslen, model_id: seslen-tts, batch_size: 1, device: cpu, dtype: float32, options: {seed: 42, voice: "can", tone: "otomatik", style: "otomatik"}}
+  - {name: seslen-tts-ece, engine: seslen, model_id: seslen-tts, batch_size: 1, device: cpu, dtype: float32, options: {seed: 42, voice: "ece", tone: "otomatik", style: "otomatik"}}
+  - {name: seslen-tts-pitircik, engine: seslen, model_id: seslen-tts, batch_size: 1, device: cpu, dtype: float32, options: {seed: 42, voice: "pitircik", tone: "otomatik", style: "otomatik"}}
+  - {name: seslen-tts-koca, engine: seslen, model_id: seslen-tts, batch_size: 1, device: cpu, dtype: float32, options: {seed: 42, voice: "koca", tone: "otomatik", style: "otomatik"}}
+  - {name: seslen-tts-firfir, engine: seslen, model_id: seslen-tts, batch_size: 1, device: cpu, dtype: float32, options: {seed: 42, voice: "firfir", tone: "otomatik", style: "otomatik"}}
+  - {name: seslen-tts-kara, engine: seslen, model_id: seslen-tts, batch_size: 1, device: cpu, dtype: float32, options: {seed: 42, voice: "kara", tone: "otomatik", style: "otomatik"}}
+  - {name: yazgi-tts-1-male-02, engine: yazgi, model_id: yazgi-tts-1, batch_size: 1, device: cpu, dtype: float32, options: {seed: 42, voice: "male-02"}}
+  - {name: yazgi-tts-1-male-03, engine: yazgi, model_id: yazgi-tts-1, batch_size: 1, device: cpu, dtype: float32, options: {seed: 42, voice: "male-03"}}
+  - {name: yazgi-tts-1-male-04, engine: yazgi, model_id: yazgi-tts-1, batch_size: 1, device: cpu, dtype: float32, options: {seed: 42, voice: "male-04"}}
+  - {name: yazgi-tts-1-female-01, engine: yazgi, model_id: yazgi-tts-1, batch_size: 1, device: cpu, dtype: float32, options: {seed: 42, voice: "female-01"}}
+  - {name: yazgi-tts-1-female-02, engine: yazgi, model_id: yazgi-tts-1, batch_size: 1, device: cpu, dtype: float32, options: {seed: 42, voice: "female-02"}}
+  - {name: yazgi-tts-1-female-03, engine: yazgi, model_id: yazgi-tts-1, batch_size: 1, device: cpu, dtype: float32, options: {seed: 42, voice: "female-03"}}
+  - {name: yazgi-tts-1-female-04, engine: yazgi, model_id: yazgi-tts-1, batch_size: 1, device: cpu, dtype: float32, options: {seed: 42, voice: "female-04"}}
+  - {name: zonos3-mini-cillian, engine: zonos3, model_id: zonos3-mini, batch_size: 1, device: cuda, dtype: bfloat16, options: {seed: 42, language: "tr", voice: "Cillian"}}
+  - {name: zonos3-mini-imogen, engine: zonos3, model_id: zonos3-mini, batch_size: 1, device: cuda, dtype: bfloat16, options: {seed: 42, language: "tr", voice: "Imogen"}}
+  - {name: zonos3-mini-jett, engine: zonos3, model_id: zonos3-mini, batch_size: 1, device: cuda, dtype: bfloat16, options: {seed: 42, language: "tr", voice: "Jett"}}
+  - {name: zonos3-mini-morgana, engine: zonos3, model_id: zonos3-mini, batch_size: 1, device: cuda, dtype: bfloat16, options: {seed: 42, language: "tr", voice: "Morgana"}}
+  - {name: zonos3-mini-rupert, engine: zonos3, model_id: zonos3-mini, batch_size: 1, device: cuda, dtype: bfloat16, options: {seed: 42, language: "tr", voice: "Rupert"}}
+  - {name: zonos3-mini-sakura, engine: zonos3, model_id: zonos3-mini, batch_size: 1, device: cuda, dtype: bfloat16, options: {seed: 42, language: "tr", voice: "Sakura"}}
+  - {name: zonos3-mini-savannah, engine: zonos3, model_id: zonos3-mini, batch_size: 1, device: cuda, dtype: bfloat16, options: {seed: 42, language: "tr", voice: "Savannah"}}
+  - {name: zonos3-mini-thaddeus, engine: zonos3, model_id: zonos3-mini, batch_size: 1, device: cuda, dtype: bfloat16, options: {seed: 42, language: "tr", voice: "Thaddeus"}}
+  - {name: zonos3-mini-willow, engine: zonos3, model_id: zonos3-mini, batch_size: 1, device: cuda, dtype: bfloat16, options: {seed: 42, language: "tr", voice: "Willow"}}
+  - {name: zonos3-mini-wyatt, engine: zonos3, model_id: zonos3-mini, batch_size: 1, device: cuda, dtype: bfloat16, options: {seed: 42, language: "tr", voice: "Wyatt"}}
+  - {name: zonos3-mini-gaspard, engine: zonos3, model_id: zonos3-mini, batch_size: 1, device: cuda, dtype: bfloat16, options: {seed: 42, language: "tr", voice: "Gaspard"}}
+  - {name: zonos3-mini-liesel, engine: zonos3, model_id: zonos3-mini, batch_size: 1, device: cuda, dtype: bfloat16, options: {seed: 42, language: "tr", voice: "Liesel"}}
+  - {name: zonos3-mini-wolfgang, engine: zonos3, model_id: zonos3-mini, batch_size: 1, device: cuda, dtype: bfloat16, options: {seed: 42, language: "tr", voice: "Wolfgang"}}
+  - {name: zonos3-mini-ananya, engine: zonos3, model_id: zonos3-mini, batch_size: 1, device: cuda, dtype: bfloat16, options: {seed: 42, language: "tr", voice: "Ananya"}}
+  - {name: zonos3-mini-arjun, engine: zonos3, model_id: zonos3-mini, batch_size: 1, device: cuda, dtype: bfloat16, options: {seed: 42, language: "tr", voice: "Arjun"}}
+  - {name: zonos3-mini-ginevra, engine: zonos3, model_id: zonos3-mini, batch_size: 1, device: cuda, dtype: bfloat16, options: {seed: 42, language: "tr", voice: "Ginevra"}}
+  - {name: zonos3-mini-lorenzo, engine: zonos3, model_id: zonos3-mini, batch_size: 1, device: cuda, dtype: bfloat16, options: {seed: 42, language: "tr", voice: "Lorenzo"}}
+  - {name: zonos3-mini-minjun, engine: zonos3, model_id: zonos3-mini, batch_size: 1, device: cuda, dtype: bfloat16, options: {seed: 42, language: "tr", voice: "Minjun"}}
+  - {name: zonos3-mini-seoyeon, engine: zonos3, model_id: zonos3-mini, batch_size: 1, device: cuda, dtype: bfloat16, options: {seed: 42, language: "tr", voice: "Seoyeon"}}
+  - {name: zonos3-mini-haoran, engine: zonos3, model_id: zonos3-mini, batch_size: 1, device: cuda, dtype: bfloat16, options: {seed: 42, language: "tr", voice: "Haoran"}}
+  - {name: zonos3-mini-meilin, engine: zonos3, model_id: zonos3-mini, batch_size: 1, device: cuda, dtype: bfloat16, options: {seed: 42, language: "tr", voice: "Meilin"}}
+  - {name: zonos3-mini-leonor, engine: zonos3, model_id: zonos3-mini, batch_size: 1, device: cuda, dtype: bfloat16, options: {seed: 42, language: "tr", voice: "Leonor"}}
+  - {name: zonos3-mini-thiago, engine: zonos3, model_id: zonos3-mini, batch_size: 1, device: cuda, dtype: bfloat16, options: {seed: 42, language: "tr", voice: "Thiago"}}
+  - {name: zonos3-mini-rodrigo, engine: zonos3, model_id: zonos3-mini, batch_size: 1, device: cuda, dtype: bfloat16, options: {seed: 42, language: "tr", voice: "Rodrigo"}}
+  - {name: zonos3-mini-ximena, engine: zonos3, model_id: zonos3-mini, batch_size: 1, device: cuda, dtype: bfloat16, options: {seed: 42, language: "tr", voice: "Ximena"}}
+  - {name: zonos3-mini-chaitanya, engine: zonos3, model_id: zonos3-mini, batch_size: 1, device: cuda, dtype: bfloat16, options: {seed: 42, language: "tr", voice: "Chaitanya"}}
+  - {name: zonos3-mini-sravya, engine: zonos3, model_id: zonos3-mini, batch_size: 1, device: cuda, dtype: bfloat16, options: {seed: 42, language: "tr", voice: "Sravya"}}
+
+output:
+  root: outputs
+  run_name: turkish-arena-v2
+  audio_format: wav
+  resume: true
