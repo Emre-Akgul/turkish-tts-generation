@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := help
 
-.PHONY: help setup format lint types test check clean download-models setup-runtime validate-prompts validate-prompts-v2 generate-prompts-v2 dry-run-arena
+.PHONY: help setup format lint types test check clean download-models setup-runtime validate-prompts validate-prompts-v2 generate-prompts-v2 dry-run-arena record
 
 help:
 	@echo "Available commands:"
@@ -17,6 +17,7 @@ help:
 	@echo "  make validate-prompts-v2               Validate the arena-v2 prompt bank"
 	@echo "  make generate-prompts-v2               Regenerate the arena-v2 bank with Claude (needs credentials)"
 	@echo "  make dry-run-arena                     Plan all arena-v1 artifacts"
+	@echo "  make record                            Record yourself reading the arena-v2 prompts"
 
 setup:
 	uv sync
@@ -35,6 +36,9 @@ validate-prompts-v2:
 
 generate-prompts-v2:
 	uv run scripts/generate_arena_v2.py --out data/turkish_arena_v2.jsonl
+
+record:
+	uv run tts-record $(if $(SPEAKER),--speaker "$(SPEAKER)",)
 
 dry-run-arena:
 	uv run tts-generate --config configs/arena-v1.yaml --dry-run

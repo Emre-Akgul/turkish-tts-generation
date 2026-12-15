@@ -151,6 +151,19 @@ Cleanup refuses missing or changed outputs, paths outside the explicit staging r
 
 Generated files are published as-is from the raw `manifest.jsonl`, with no separate loudness-normalization pass.
 
+## Recording a human reference
+
+`tts-record` opens a local page for reading the prompt bank aloud, so a human reading can sit next to the model clips:
+
+```bash
+uv run tts-record                      # arena v2 prompts, saved as target "human-reference"
+uv run tts-record --speaker emre --target human-emre --port 8765
+```
+
+The page shows one prompt at a time with its ID, category and intended delivery style, and lists which prompts are done. Keys: `R` record / stop, `Space` play / pause, `←` / `→` previous / next, `N` next prompt without a take. A take is saved when you stop; recording again replaces it and moves the old take to `replaced/`. Browser echo cancellation, noise suppression and automatic gain are off, and the page warns when a take clips or is very quiet. By default 0.3 s of silence is kept at each end and the rest is trimmed.
+
+Takes are 16-bit mono WAV at the microphone's rate, written to `outputs/turkish-arena-v2/<target>/audio/` under the same file names the model clips use (for example `00000106-tr-arena-v2-0107-aa544a6d.wav`), with a `manifest.jsonl` in the generation manifest format (`engine: human`, `raw_sha256`, `sample_rate`, `duration_seconds`). Stopping and restarting the tool picks up where you left off. Use `--prompts` for another JSONL bank and `--run-name` for its output directory.
+
 ## Engine options
 
 Each target accepts an `options` mapping. Common useful options include `model_path`, `reference_audio`, `reference_text`, `language`, `seed`, `steps`, and `speed`. Defaults are Turkish-oriented. The engine worker returns one result for every requested item, so a failure in one sample does not abort later samples or batches.

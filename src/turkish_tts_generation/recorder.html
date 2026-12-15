@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt recorder</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg:#f6f6f4; --panel:#fff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e3e3e0; --accent:#2563eb; --rec:#dc2626; --ok:#16a34a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 15px/1.45 system-ui, sans-serif; color:var(--ink); background:var(--bg); display:grid; grid-template-columns: 300px 1fr; height:100vh; }
+  aside { border-right:1px solid var(--line); background:var(--panel); display:flex; flex-direction:column; min-height:0; }
+  aside header { padding:14px 14px 8px; border-bottom:1px solid var(--line); }
+  .progress { height:6px; background:var(--line); border-radius:3px; overflow:hidden; margin:8px 0; }
+  .progress div { height:100%; background:var(--ok); width:0; transition:width .2s; }
+  .filters { display:flex; gap:4px; }
+  .filters button { flex:1; }
+  #list { list-style:none; margin:0; padding:0; overflow-y:auto; flex:1; }
+  #list li { padding:7px 14px; border-bottom:1px solid var(--line); cursor:pointer; display:grid; grid-template-columns:18px 1fr; gap:6px; }
+  #list li:hover { background:#f2f4f8; }
+  #list li.current { background:#e8efff; }
+  #list li .id { font: 12px ui-monospace, monospace; color:var(--muted); }
+  #list li .snip { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:13px; }
+  #list li .mark { color:var(--ok); font-weight:700; }
+  main { padding:28px 40px; overflow-y:auto; display:flex; flex-direction:column; gap:18px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .chip { font-size:12px; padding:2px 8px; border-radius:10px; background:#eceef2; color:#374151; }
+  .chip.hard { background:#fde7e7; color:#991b1b; }
+  .chip.done { background:#dcfce7; color:#166534; }
+  .sid { font: 600 15px ui-monospace, monospace; }
+  #text { font-size:30px; line-height:1.5; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:26px 30px; white-space:pre-wrap; }
+  #reading { color:var(--muted); font-size:14px; }
+  .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  button { font:inherit; padding:8px 14px; border:1px solid var(--line); border-radius:8px; background:var(--panel); cursor:pointer; }
+  button:hover:not(:disabled) { border-color:#c7c7c2; }
+  button:disabled { opacity:.45; cursor:default; }
+  button.primary { background:var(--rec); border-color:var(--rec); color:#fff; font-weight:600; min-width:130px; }
+  button.primary.recording { background:#111; border-color:#111; }
+  .filters button.on { background:#1d1d1f; color:#fff; border-color:#1d1d1f; }
+  kbd { font: 11px ui-monospace, monospace; padding:1px 4px; border:1px solid #ccc; border-bottom-width:2px; border-radius:4px; background:#fafafa; color:#444; }
+  .meter { height:10px; background:var(--line); border-radius:5px; overflow:hidden; width:320px; }
+  .meter div { height:100%; width:0; background:var(--ok); }
+  .meter.hot div { background:var(--rec); }
+  #status { color:var(--muted); min-height:1.4em; }
+  #status.err { color:var(--rec); }
+  .settings { display:flex; flex-wrap:wrap; gap:16px; align-items:center; color:var(--muted); font-size:13px; border-top:1px solid var(--line); padding-top:14px; }
+  select { font:inherit; max-width:280px; }
+  .help { color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<aside>
+  <header>
+    <strong id="count">0 / 0 recorded</strong>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="filters">
+      <button data-filter="all" class="on">All</button>
+      <button data-filter="todo">To do</button>
+      <button data-filter="done">Done</button>
+    </div>
+  </header>
+  <ul id="list"></ul>
+</aside>
+<main>
+  <div class="meta" id="meta"></div>
+  <div id="text">Loading prompts…</div>
+  <div id="reading"></div>
+  <div class="controls">
+    <button id="prev" title="Previous (←)">← Prev</button>
+    <button id="rec" class="primary">● Record</button>
+    <button id="play" disabled>▶ Play</button>
+    <button id="del" disabled>Delete take</button>
+    <button id="next" title="Next (→)">Next →</button>
+    <button id="nextTodo">Next to do</button>
+  </div>
+  <div class="controls">
+    <div class="meter" id="meter"><div></div></div>
+    <span id="clock">0.0 s</span>
+  </div>
+  <div id="status"></div>
+  <div class="help">
+    <kbd>R</kbd> record / stop &nbsp; <kbd>Space</kbd> play / pause (stops a recording) &nbsp;
+    <kbd>←</kbd> <kbd>→</kbd> previous / next &nbsp; <kbd>N</kbd> next to do.
+    A take is saved as soon as you stop. Recording again replaces it; the old take is kept in <code>replaced/</code>.
+  </div>
+  <div class="settings">
+    <label>Microphone <select id="device"><option value="">Default</option></select></label>
+    <label><input type="checkbox" id="autoplay"> Play back after each take</label>
+    <label><input type="checkbox" id="autonext"> Go to next to-do after saving</label>
+    <label><input type="checkbox" id="trim" checked> Trim silence at the edges (keeps 0.3 s)</label>
+    <span id="dest"></span>
+  </div>
+</main>
+<audio id="player"></audio>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const state = { prompts: [], index: 0, filter: "all", recording: false };
+const prefs = JSON.parse(localStorage.getItem("recorder-prefs") || "{}");
+for (const key of ["autoplay", "autonext", "trim"]) if (key in prefs) $(key).checked = prefs[key];
+for (const key of ["autoplay", "autonext", "trim"]) $(key).onchange = savePrefs;
+$("device").onchange = () => { savePrefs(); closeMic(); };
+function savePrefs() {
+  localStorage.setItem("recorder-prefs", JSON.stringify({
+    autoplay: $("autoplay").checked, autonext: $("autonext").checked, trim: $("trim").checked,
+    device: $("device").value, index: state.index }));
+}
+
+function status(msg, isError = false) { $("status").textContent = msg; $("status").classList.toggle("err", isError); }
+const current = () => state.prompts[state.index];
+
+async function load() {
+  const res = await fetch("/api/prompts");
+  const data = await res.json();
+  state.prompts = data.prompts;
+  $("dest").textContent = `Saving to ${data.output}`;
+  const hashId = decodeURIComponent(location.hash.slice(1));
+  const fromHash = state.prompts.findIndex((p) => p.id === hashId);
+  const firstTodo = state.prompts.findIndex((p) => !p.done);
+  state.index = fromHash >= 0 ? fromHash : (prefs.index ?? (firstTodo >= 0 ? firstTodo : 0));
+  state.index = Math.min(Math.max(state.index, 0), state.prompts.length - 1);
+  renderList(); show();
+}
+
+function renderList() {
+  const done = state.prompts.filter((p) => p.done).length;
+  $("count").textContent = `${done} / ${state.prompts.length} recorded`;
+  $("bar").style.width = `${(100 * done) / Math.max(state.prompts.length, 1)}%`;
+  const list = $("list");
+  list.innerHTML = "";
+  state.prompts.forEach((p, i) => {
+    if (state.filter === "todo" && p.done) return;
+    if (state.filter === "done" && !p.done) return;
+    const li = document.createElement("li");
+    li.className = i === state.index ? "current" : "";
+    li.innerHTML = `<span class="mark">${p.done ? "✓" : ""}</span><div><div class="id"></div><div class="snip"></div></div>`;
+    li.querySelector(".id").textContent = p.id.replace(/^tr-arena-v\d+-/, "") + (p.done ? `  ·  ${p.duration_seconds.toFixed(1)} s` : "");
+    li.querySelector(".snip").textContent = p.text;
+    li.onclick = () => go(i);
+    list.appendChild(li);
+  });
+  list.querySelector(".current")?.scrollIntoView({ block: "nearest" });
+}
+
+function chip(text, cls = "") { const s = document.createElement("span"); s.className = `chip ${cls}`; s.textContent = text; return s; }
+
+function show() {
+  const p = current();
+  if (!p) return;
+  history.replaceState(null, "", `#${encodeURIComponent(p.id)}`);
+  const meta = $("meta");
+  meta.innerHTML = "";
+  const sid = document.createElement("span"); sid.className = "sid"; sid.textContent = p.id; meta.appendChild(sid);
+  meta.appendChild(chip(`${state.index + 1} of ${state.prompts.length}`));
+  if (p.category) meta.appendChild(chip(p.category));
+  if (p.style) meta.appendChild(chip(`style: ${p.style}`));
+  if (p.length_bucket) meta.appendChild(chip(p.length_bucket));
+  if (p.hard) meta.appendChild(chip("hard", "hard"));
+  meta.appendChild(p.done ? chip(`recorded ${p.duration_seconds.toFixed(1)} s`, "done") : chip("not recorded"));
+  $("text").textContent = p.text;
+  $("reading").textContent = p.expected_readings ? `Standard reading: ${JSON.stringify(p.expected_readings)}` : "";
+  $("play").disabled = !p.done || state.recording;
+  $("del").disabled = !p.done || state.recording;
+  if (!state.recording) $("clock").textContent = p.done ? `${p.duration_seconds.toFixed(1)} s` : "0.0 s";
+  $("rec").textContent = state.recording ? "■ Stop" : (p.done ? "● Re-record" : "● Record");
+  $("player").pause();
+  $("player").removeAttribute("src");
+  $("play").textContent = "▶ Play";
+  savePrefs();
+}
+
+function go(i) {
+  if (state.recording || i < 0 || i >= state.prompts.length) return;
+  state.index = i; renderList(); show(); status("");
+}
+function nextTodo() {
+  const n = state.prompts.length;
+  for (let k = 1; k <= n; k++) { const i = (state.index + k) % n; if (!state.prompts[i].done) return go(i); }
+  status("Every prompt is recorded.");
+}
+
+// ---- playback ----
+function play() {
+  const p = current(); const player = $("player");
+  if (!p.done) return;
+  if (!player.paused) { player.pause(); return; }
+  if (!player.src) player.src = `/audio/${encodeURIComponent(p.id)}.wav?t=${Date.now()}`;
+  player.play();
+}
+$("player").onplay = () => { $("play").textContent = "❚❚ Pause"; };
+$("player").onpause = $("player").onended = () => { $("play").textContent = "▶ Play"; };
+
+// ---- recording ----
+const WORKLET = `
+class Tap extends AudioWorkletProcessor {
+  process(inputs) {
+    const ch = inputs[0];
+    if (ch && ch.length) {
+      const out = new Float32Array(ch[0].length);
+      for (const c of ch) for (let i = 0; i < out.length; i++) out[i] += c[i] / ch.length;
+      this.port.postMessage(out, [out.buffer]);
+    }
+    return true;
+  }
+}
+registerProcessor("tap", Tap);`;
+const mic = { ctx: null, stream: null, node: null, chunks: [], peak: 0, samples: 0, label: "" };
+
+async function openMic() {
+  if (mic.ctx) return;
+  const deviceId = $("device").value;
+  mic.stream = await navigator.mediaDevices.getUserMedia({ audio: {
+    deviceId: deviceId ? { exact: deviceId } : undefined, channelCount: 1,
+    echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+  mic.label = mic.stream.getAudioTracks()[0]?.label || "";
+  mic.ctx = new AudioContext();
+  const url = URL.createObjectURL(new Blob([WORKLET], { type: "text/javascript" }));
+  await mic.ctx.audioWorklet.addModule(url);
+  const source = mic.ctx.createMediaStreamSource(mic.stream);
+  mic.node = new AudioWorkletNode(mic.ctx, "tap");
+  mic.node.port.onmessage = (e) => {
+    const block = e.data;
+    let peak = 0; for (const v of block) peak = Math.max(peak, Math.abs(v));
+    mic.peak = Math.max(peak, mic.peak * 0.85);
+    if (state.recording) { mic.chunks.push(block); mic.samples += block.length; }
+  };
+  source.connect(mic.node);
+  mic.node.connect(mic.ctx.destination); // keeps the graph running; the node outputs silence
+  await listDevices();
+  requestAnimationFrame(drawMeter);
+}
+function closeMic() {
+  if (!mic.ctx || state.recording) return;
+  mic.stream.getTracks().forEach((t) => t.stop());
+  mic.ctx.close(); mic.ctx = null;
+}
+function drawMeter() {
+  if (!mic.ctx) { $("meter").firstElementChild.style.width = "0"; return; }
+  const db = 20 * Math.log10(Math.max(mic.peak, 1e-5));
+  $("meter").firstElementChild.style.width = `${Math.min(100, Math.max(0, (db + 60) / 60 * 100))}%`;
+  $("meter").classList.toggle("hot", mic.peak > 0.98);
+  if (state.recording) $("clock").textContent = `${(mic.samples / mic.ctx.sampleRate).toFixed(1)} s`;
+  requestAnimationFrame(drawMeter);
+}
+async function listDevices() {
+  const sel = $("device"); const keep = sel.value || prefs.device || "";
+  const devices = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "audioinput");
+  sel.innerHTML = '<option value="">Default</option>';
+  for (const d of devices) {
+    if (!d.deviceId || d.deviceId === "default") continue;
+    const o = document.createElement("option"); o.value = d.deviceId; o.textContent = d.label || d.deviceId.slice(0, 8);
+    sel.appendChild(o);
+  }
+  if ([...sel.options].some((o) => o.value === keep)) sel.value = keep;
+}
+
+async function toggleRecord() {
+  if (state.recording) return stopRecord();
+  try { await openMic(); } catch (err) { status(`Microphone not available: ${err.message}`, true); return; }
+  $("player").pause();
+  mic.chunks = []; mic.samples = 0;
+  state.recording = true;
+  $("rec").classList.add("recording");
+  show(); status("Recording… press R or Space to stop.");
+}
+
+async function stopRecord() {
+  state.recording = false;
+  $("rec").classList.remove("recording");
+  const p = current();
+  const rate = mic.ctx.sampleRate;
+  let pcm = new Float32Array(mic.samples); let off = 0;
+  for (const c of mic.chunks) { pcm.set(c, off); off += c.length; }
+  mic.chunks = [];
+  if ($("trim").checked) pcm = trim(pcm, rate);
+  if (pcm.length < rate * 0.2) { show(); status("Take was empty or too short; nothing saved.", true); return; }
+  let peak = 0; for (const v of pcm) peak = Math.max(peak, Math.abs(v));
+  show(); status("Saving…");
+  const res = await fetch(`/api/takes/${encodeURIComponent(p.id)}`, {
+    method: "PUT", body: encodeWav(pcm, rate),
+    headers: { "Content-Type": "audio/wav", "X-Input-Device": encodeURIComponent(mic.label) } });
+  const body = await res.json();
+  if (!res.ok) { status(`Save failed: ${body.error}`, true); return; }
+  p.done = true; p.duration_seconds = body.duration_seconds;
+  renderList(); show();
+  const warn = peak >= 0.99 ? " Warning: the take clipped; lower the input gain and re-record." :
+               peak < 0.05 ? " Warning: the take is very quiet." : "";
+  status(`Saved ${p.id} (${body.duration_seconds.toFixed(1)} s, ${rate} Hz).${warn}`, Boolean(warn));
+  if ($("autoplay").checked) play();
+  else if ($("autonext").checked && !warn) nextTodo();
+}
+$("player").addEventListener("ended", () => { if ($("autoplay").checked && $("autonext").checked && current().done) nextTodo(); });
+
+function trim(pcm, rate) {
+  const win = Math.round(rate * 0.02), keep = Math.round(rate * 0.3);
+  const rms = [];
+  for (let i = 0; i + win <= pcm.length; i += win) {
+    let s = 0; for (let j = i; j < i + win; j++) s += pcm[j] * pcm[j];
+    rms.push(Math.sqrt(s / win));
+  }
+  if (!rms.length) return pcm;
+  const sorted = [...rms].sort((a, b) => a - b);
+  const floor = sorted[Math.floor(sorted.length * 0.1)];
+  const threshold = Math.max(floor * 4, 0.003);
+  const first = rms.findIndex((v) => v > threshold);
+  if (first < 0) return pcm;
+  let last = rms.length - 1; while (last > first && rms[last] <= threshold) last--;
+  const start = Math.max(0, first * win - keep), end = Math.min(pcm.length, (last + 1) * win + keep);
+  return pcm.subarray(start, end);
+}
+
+function encodeWav(pcm, rate) {
+  const buf = new ArrayBuffer(44 + pcm.length * 2), v = new DataView(buf);
+  const str = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  str(0, "RIFF"); v.setUint32(4, 36 + pcm.length * 2, true); str(8, "WAVE");
+  str(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  str(36, "data"); v.setUint32(40, pcm.length * 2, true);
+  for (let i = 0; i < pcm.length; i++) {
+    const s = Math.max(-1, Math.min(1, pcm[i]));
+    v.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+  }
+  return new Blob([buf], { type: "audio/wav" });
+}
+
+async function deleteTake() {
+  const p = current();
+  if (!p.done || !confirm(`Delete the take for ${p.id}? It is moved to replaced/.`)) return;
+  const res = await fetch(`/api/takes/${encodeURIComponent(p.id)}`, { method: "DELETE" });
+  if (res.ok) { p.done = false; p.duration_seconds = null; renderList(); show(); status(`Deleted ${p.id}.`); }
+}
+
+$("rec").onclick = toggleRecord;
+$("play").onclick = play;
+$("del").onclick = deleteTake;
+$("prev").onclick = () => go(state.index - 1);
+$("next").onclick = () => go(state.index + 1);
+$("nextTodo").onclick = nextTodo;
+document.querySelectorAll(".filters button").forEach((b) => b.onclick = () => {
+  state.filter = b.dataset.filter;
+  document.querySelectorAll(".filters button").forEach((x) => x.classList.toggle("on", x === b));
+  renderList();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT" || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === "r") toggleRecord();
+  else if (k === " ") { e.preventDefault(); state.recording ? stopRecord() : play(); }
+  else if (k === "arrowright") go(state.index + 1);
+  else if (k === "arrowleft") go(state.index - 1);
+  else if (k === "n") nextTodo();
+  else return;
+  e.preventDefault();
+});
+// Buttons must not keep focus, or Space would click them as well as run the shortcut.
+document.addEventListener("click", (e) => { if (e.target.closest("button")) e.target.closest("button").blur(); });
+window.addEventListener("beforeunload", (e) => { if (state.recording) e.preventDefault(); });
+load().catch((err) => status(`Could not load prompts: ${err.message}`, true));
+</script>
+</body>
+</html>
