@@ -24,6 +24,13 @@ from turkish_tts_generation.runtime_lock import RUNTIME_REQUIREMENTS, runtime_lo
 SampleLoader = Callable[[DatasetConfig], list[TextSample]]
 
 
+def audio_filename(sample_id: str, source_index: int, extension: str) -> str:
+    """Return the stable audio file name used for one prompt in every target directory."""
+    slug = re.sub(r"[^A-Za-z0-9._-]+", "-", sample_id).strip("-.") or "sample"
+    digest = hashlib.sha256(sample_id.encode()).hexdigest()[:8]
+    return f"{source_index:08d}-{slug[:80]}-{digest}.{extension}"
+
+
 class GenerationRunner:
     """Execute or plan a configured dataset/target generation matrix."""
 
@@ -265,10 +272,7 @@ class GenerationRunner:
         return digest.hexdigest()
 
     def _audio_filename(self, sample: TextSample) -> str:
-        slug = re.sub(r"[^A-Za-z0-9._-]+", "-", sample.sample_id).strip("-.") or "sample"
-        digest = hashlib.sha256(sample.sample_id.encode()).hexdigest()[:8]
-        extension = self.config.output.audio_format
-        return f"{sample.source_index:08d}-{slug[:80]}-{digest}.{extension}"
+        return audio_filename(sample.sample_id, sample.source_index, self.config.output.audio_format)
 
     @staticmethod
     def _summarize(records: Sequence[ManifestRecord]) -> RunSummary:
