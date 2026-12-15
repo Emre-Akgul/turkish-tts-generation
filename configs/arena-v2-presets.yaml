@@ -1,0 +1,32 @@
+# Arena v2 targets that give each Turkish preset-voice model one middle-aged man
+# and one middle-aged woman. configs/arena-v2.yaml already has one of the pair, so
+# only the other is added here: supertonic-3 M1 (arena-v2 has F1), anka-tts female
+# (male), seslen-tts serdar, "mature man ~45" (ayse, "mature woman ~45") and
+# yazgi-tts-1 female-01 (male-01). Supertonic and yazgi give no ages, so the first
+# voice of the missing gender is used. Options match arena-v2; only the voice differs.
+dataset:
+  path: json
+  data_files: ../data/turkish_arena_v2.jsonl
+  subset: null
+  revision: null
+  split: train
+  text_column: text
+  id_column: id
+  reference_audio_column: null
+  reference_text_column: null
+  speaker_id_column: null
+  shuffle: false
+  seed: 42
+  limit: null
+
+targets:
+  - {name: supertonic-3-m1, engine: supertonic, model_id: supertonic-3, batch_size: 1, device: cuda, dtype: float32, options: {seed: 42, language: "tr", voice: "M1", steps: 8, speed: 1.05}}
+  - {name: anka-tts-female, engine: anka-tts, model_id: anka-tts-v0.1, batch_size: 1, device: cuda, dtype: float16, options: {seed: 42, voice: "female"}}
+  - {name: seslen-tts-serdar, engine: seslen, model_id: seslen-tts, batch_size: 1, device: cpu, dtype: float32, options: {seed: 42, voice: "serdar", tone: "otomatik", style: "otomatik"}}
+  - {name: yazgi-tts-1-female-01, engine: yazgi, model_id: yazgi-tts-1, batch_size: 1, device: cpu, dtype: float32, options: {seed: 42, voice: "female-01"}}
+
+output:
+  root: outputs
+  run_name: turkish-arena-v2
+  audio_format: wav
+  resume: true

@@ -273,10 +273,11 @@ class XTTSBackend(Backend):
         }
         reference = _reference(item, self.options)
         speaker = item.get("speaker_id") or self.options.get("speaker_id")
-        if reference:
-            kwargs["speaker_wav"] = reference
-        elif speaker:
+        # A named studio speaker wins over the default reference clip the engine injects.
+        if speaker:
             kwargs["speaker"] = speaker
+        elif reference:
+            kwargs["speaker_wav"] = reference
         else:
             raise FileNotFoundError("XTTS default reference audio is missing; download or configure a reference")
         self.model.tts_to_file(**kwargs)
@@ -939,17 +940,21 @@ class Zonos3Backend(Backend):
         self._embeddings: dict[str, Any] = {}
 
     def generate(self, item: dict[str, Any]) -> tuple[int, float]:
-        reference = _reference(item, self.options)
-        if reference is None:
-            raise ValueError("zonos3 needs a reference clip (it has no Turkish release voice)")
-        if reference not in self._embeddings:
-            wav, sample_rate = self.sf.read(reference, dtype="float32", always_2d=True)
-            self._embeddings[reference] = self.model.embed_speaker(wav.T, sample_rate)
+        voice = self.options.get("voice")
+        speaker: dict[str, Any] = {"voice": str(voice)} if voice else {}
+        if not voice:
+            reference = _reference(item, self.options)
+            if reference is None:
+                raise ValueError("zonos3 needs a release voice or a reference clip")
+            if reference not in self._embeddings:
+                wav, sample_rate = self.sf.read(reference, dtype="float32", always_2d=True)
+                self._embeddings[reference] = self.model.embed_speaker(wav.T, sample_rate)
+            speaker = {"speaker_embedding": self._embeddings[reference]}
         out = self.model.generate(
             item["text"],
             language=str(self.options.get("language", "tr")),
-            speaker_embedding=self._embeddings[reference],
             seed=int(self.options.get("seed", 42)),
+            **speaker,
         )
         audio = out.waveform.float().cpu().numpy() if hasattr(out.waveform, "cpu") else out.waveform
         if len(audio) == 0:
